@@ -1,0 +1,21 @@
+{
+  "projects": [
+    "Blackjack/Blackjack.vdproj",
+    "Chess/Chess.vdproj",
+    "Cruel/Cruel.vdproj",
+    "Cube/Cube.vdproj",
+    "Demo3D/Demo3D.vdproj",
+    "FreeCell/FreeCell.vdproj",
+    "LifeGenesis/LifeGenesis.vdproj",
+    "Maze/Maze.vdproj",
+    "Minesweeper/Minesweeper.vdproj",
+    "ModelView/ModelView.vdproj",
+    "Racer/Racer.vdproj",
+    "RattlerRace/RattlerRace.vdproj",
+    "Snake/Snake.vdproj",
+    "Solitaire/Solitaire.vdproj",
+    "Spider/Spider.vdproj",
+    "TriPeaks/TriPeaks.vdproj",
+    "TutsTomb/TutsTomb.vdproj"
+  ]
+}

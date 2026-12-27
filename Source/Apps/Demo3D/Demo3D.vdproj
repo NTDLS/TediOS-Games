@@ -1,0 +1,25 @@
+{
+  "name": "Demo3D",
+  "system": true,
+  "compiler": {
+    "standard": "gnu++98",
+    "warnings": false
+  },
+  "linker": {
+    "libraries": ["Forms", "Imaging", "Game", "Game3D"]
+  },
+  "configurations": [
+    {
+      "name": "Debug",
+      "output": "Bin/Debug/Demo3D.bxe",
+      "optimize": "none",
+      "debug": true
+    },
+    {
+      "name": "Release",
+      "output": "../../../FileSystem/Apps/Demo3D/Demo3D.bxe",
+      "optimize": "speed",
+      "debug": false
+    }
+  ]
+}

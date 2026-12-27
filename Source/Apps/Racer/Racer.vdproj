@@ -1,0 +1,25 @@
+{
+  "name": "Racer",
+  "system": true,
+  "compiler": {
+    "standard": "gnu++98",
+    "warnings": false
+  },
+  "linker": {
+    "libraries": ["Forms", "Imaging", "Game", "Game3D"]
+  },
+  "configurations": [
+    {
+      "name": "Debug",
+      "output": "Bin/Debug/Racer.bxe",
+      "optimize": "none",
+      "debug": true
+    },
+    {
+      "name": "Release",
+      "output": "../../../FileSystem/Apps/Racer/Racer.bxe",
+      "optimize": "speed",
+      "debug": false
+    }
+  ]
+}

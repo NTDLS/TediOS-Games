@@ -1,0 +1,25 @@
+{
+  "name": "RattlerRace",
+  "system": true,
+  "compiler": {
+    "standard": "gnu++98",
+    "warnings": false
+  },
+  "linker": {
+    "libraries": ["Forms", "Imaging", "Game", "Sound"]
+  },
+  "configurations": [
+    {
+      "name": "Debug",
+      "output": "Bin/Debug/RattlerRace.bxe",
+      "optimize": "none",
+      "debug": true
+    },
+    {
+      "name": "Release",
+      "output": "../../../FileSystem/Apps/RattlerRace/RattlerRace.bxe",
+      "optimize": "speed",
+      "debug": false
+    }
+  ]
+}

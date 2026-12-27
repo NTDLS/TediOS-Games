@@ -1,0 +1,25 @@
+{
+  "name": "Snake",
+  "system": true,
+  "compiler": {
+    "standard": "gnu++98",
+    "warnings": false
+  },
+  "linker": {
+    "libraries": ["Forms", "Imaging", "Game", "Sound"]
+  },
+  "configurations": [
+    {
+      "name": "Debug",
+      "output": "Bin/Debug/Snake.bxe",
+      "optimize": "none",
+      "debug": true
+    },
+    {
+      "name": "Release",
+      "output": "../../../FileSystem/Apps/Snake/Snake.bxe",
+      "optimize": "speed",
+      "debug": false
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Game3D: objects made of triangles
 
 `Source/Common/Game3D`: meshes with textures, light and a camera. The CPUs do all the work, in bands of the picture. Name
-`Forms Imaging Game Game3D` in the `Build.bat`. This is nearly the application `cube`, and `demo3d` is a larger example.
+`Forms Imaging Game Game3D` in the [project](../Guide/Building.md#the-project-of-an-application). This is nearly the application `cube`, and `demo3d` is a larger example.
 
 ```cpp
 #include "Common/STDLib.H"

@@ -1,0 +1,25 @@
+{
+  "name": "ModelView",
+  "system": true,
+  "compiler": {
+    "standard": "gnu++98",
+    "warnings": false
+  },
+  "linker": {
+    "libraries": ["Forms", "Imaging", "Game", "Game3D"]
+  },
+  "configurations": [
+    {
+      "name": "Debug",
+      "output": "Bin/Debug/ModelView.bxe",
+      "optimize": "none",
+      "debug": true
+    },
+    {
+      "name": "Release",
+      "output": "../../../FileSystem/Apps/ModelView/ModelView.bxe",
+      "optimize": "speed",
+      "debug": false
+    }
+  ]
+}

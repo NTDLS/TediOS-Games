@@ -1,7 +1,7 @@
 # Game: what games need
 
 `Source/Common/Game`, on top of [Forms](../Forms/README.md): a control that draws all the time, keys that are held down, sprites, math, work on
-all CPUs, and high scores. Name `Forms Imaging Game` in the `Build.bat`. [Game3D](Game3D.md) adds objects in three dimensions.
+all CPUs, and high scores. Name `Forms Imaging Game` in the [project](../Guide/Building.md#the-project-of-an-application). [Game3D](Game3D.md) adds objects in three dimensions.
 
 ```cpp
 #include "Common/STDLib.H"
@@ -121,8 +121,8 @@ They are in the namespace `GameMath`.
 
 ### Optimization and SSE
 
-Applications are compiled without optimization. For a file that works on many pixels, put `#pragma GCC optimize ("O2")` at its top, before
-the includes. Small functions in a header have `GAME_INLINE` instead of `inline`, so that they are not called in the other files either.
+*Release* is optimized, and *Debug* and the libraries are not. For a file that works on many pixels, put `#pragma GCC optimize ("O2")` at its top, before
+the includes: it is fast there too. Small functions in a header have `GAME_INLINE` instead of `inline`, so that they are not called in the other files either.
 
 SSE calculates four values at once. `Source\Apps\Racer\Source\Raster.cpp` demonstrates how to use it:
 

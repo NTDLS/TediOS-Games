@@ -1,0 +1,25 @@
+{
+  "name": "TriPeaks",
+  "system": true,
+  "compiler": {
+    "standard": "gnu++98",
+    "warnings": false
+  },
+  "linker": {
+    "libraries": ["Forms", "Imaging", "Game", "Cards"]
+  },
+  "configurations": [
+    {
+      "name": "Debug",
+      "output": "Bin/Debug/TriPeaks.bxe",
+      "optimize": "none",
+      "debug": true
+    },
+    {
+      "name": "Release",
+      "output": "../../../FileSystem/Apps/TriPeaks/TriPeaks.bxe",
+      "optimize": "speed",
+      "debug": false
+    }
+  ]
+}

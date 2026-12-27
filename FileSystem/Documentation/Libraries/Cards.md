@@ -3,7 +3,7 @@
 What card games for one player have in common: the rules, the table and the form. Solitaire, FreeCell, Cruel, Spider, TriPeaks and Tut's Tomb are
 made with it. A game says where its piles are and which moves are right. Dragging, clicking, undo, the numbers of the games and the statistics come with the library.
 
-Name `Forms Imaging Game Cards` in the `Build.bat`, and include `Cards/Cards.h`.
+Name `Forms Imaging Game Cards` in the [project](../Guide/Building.md#the-project-of-an-application), and include `Cards/Cards.h`.
 
 | Class | What it is |
 |---|---|
