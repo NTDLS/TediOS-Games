@@ -11,7 +11,7 @@
             this->Table.SetPlace(PILE_COLUMN, 14, 140, FRAME_EMPTY);
             this->Table.SetColumn(PILE_COLUMN, 556);
 
-    The pictures are in AppData\<game>\Cards.png: spades, hearts, diamonds and clubs from the ace to the king, and then the
+    The pictures are in Cards.png, which is built into the library: spades, hearts, diamonds and clubs from the ace to the king, and then the
         FRAME_* below.
 */
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -37,10 +37,11 @@
 
 class CardTable : public GameView {
 public:
-	CardTable(CardGame *pRules, int iWidth, int iHeight);
+	CardTable(void);
+	void SetGame(CardGame *pRules, int iWidth, int iHeight);	//First of all. The rules may not be ready yet, they are used by Deal().
 
-	//The pictures, of this directory in AppData. False: ErrorText() says why.
-	bool LoadCards(const char *sGame);
+	bool LoadCards(void);					//The pictures. False: ErrorText() says why.
+	static bool LoadPictures(SpriteSheet *pOut);	//The same, for a game that draws its cards itself: frames of CARD_WIDTH and CARD_HEIGHT.
 	const char *ErrorText(void) const { return this->Pictures.ErrorText(); }
 
 	void SetPlace(int iPile, int iX, int iY, int iEmptyFrame);

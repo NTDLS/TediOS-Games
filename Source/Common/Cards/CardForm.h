@@ -15,7 +15,7 @@
 */
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "CardTable.h"
+#include "CardFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -30,7 +30,7 @@ typedef struct _tag_CardOption {
 } CARDOPTION;
 
 typedef struct _tag_CardFormInfo {
-	const char *sName;				//Of the directory in AppData.
+	const char *sName;				//Of the directory in AppData, for its Settings.yaml.
 	const char *sTitle;
 	const char *sHelp;				//How to play.
 	int iWidth;						//Of the table.
@@ -43,7 +43,7 @@ typedef struct _tag_CardFormInfo {
 	bool bMoveUp;					//It has foundations, for "All to the foundations".
 } CARDFORM;
 
-class CardForm : public Form {
+class CardForm : public CardFormDesign {
 public:
 	CardForm(const CARDFORM *pInfo, CardGame *pRules);	//The rules may not be ready yet, they are used by Run().
 
@@ -52,9 +52,7 @@ public:
 protected:
 	virtual void OnOption(int iValue) { }	//Before the cards are dealt.
 	virtual void StatusText(char *sOut, uint uSize);	//The line at the bottom, while a game is played.
-
-	CardTable Table;
-	ContextMenu *pHelpMenu;			//For what the game adds, like its About.
+	//Table is the control with the cards, and HelpMenu is for what the game adds, like its About.
 
 private:
 	void StartGame(int iNumber);
@@ -79,14 +77,8 @@ private:
 
 	const CARDFORM *pInfo;
 	CardGame *pRules;
-	MainMenu Bar;
-	StatusBar Status;
-	Timer Clock;
 	MenuItem *pOptionItems[CARDFORM_MAX_OPTIONS];
-	MenuItem *pUndo;
-	MenuItem *pClick;
-	int iScorePanel;
-	int iTimePanel;
+	MenuItem *pClick;				//NULL if the game has none.
 	int iNumber;					//Of this game.
 	int iOption;					//The index.
 	bool bCounted;					//This game is in the statistics.

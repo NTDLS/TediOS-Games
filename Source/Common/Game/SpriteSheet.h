@@ -6,7 +6,7 @@
     SpriteSheet: one picture with many small ones of the same size in it, called frames: the steps of an animation, or
         the cards of a deck. They are numbered from 0, from left to right and then down.
 
-            this->Cards.Load("C:\\AppData\\Solitaire\\Cards.png", 72, 96);
+            this->Cards.LoadMemory(Resources::Cards.Data(), Resources::Cards.Size(), 72, 96);	//See Imaging/Resource.h
             this->Cards.Draw(pPainter, iCard, iX, iY);
 */
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

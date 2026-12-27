@@ -1,0 +1,4 @@
+# What CARDS.BXL has in it. See Documentation/Guide/Resources.md.
+images:
+  # Spades, hearts, diamonds and clubs from the ace to the king, and then the FRAME_* of CardTable.h.
+  CardPictures: Cards.png

@@ -17,7 +17,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-CardForm::CardForm(const CARDFORM *pInfo, CardGame *pRules) : Table(pRules, pInfo->iWidth, pInfo->iHeight), Saved(pInfo->sName)
+CardForm::CardForm(const CARDFORM *pInfo, CardGame *pRules) : Saved(pInfo->sName)
 {
 	this->pInfo = pInfo;
 	this->pRules = pRules;
@@ -25,17 +25,9 @@ CardForm::CardForm(const CARDFORM *pInfo, CardGame *pRules) : Table(pRules, pInf
 	this->iNumber = 1;
 	this->iOption = 0;
 	this->bCounted = false;
-	this->SetBorderStyle(FORMBORDER_FIXED);
-	this->SetCanMaximize(false);
-
-	ContextMenu *pGame = this->Bar.Add("&Game");
-	pGame->Add("&New", this, &CardForm::OnNew)->SetShortcut(KEY_F2, 0);
-	pGame->Add("&Same game again", this, &CardForm::OnAgain);
-	pGame->Add("Game n&umber...", this, &CardForm::OnNumber)->SetShortcut(KEY_G, KEYMOD_CTRL);
-	pGame->AddSeparator();
 	for(int iItem = 0; iItem < pInfo->iOptions; iItem++)
 	{
-		this->pOptionItems[iItem] = pGame->Add(pInfo->pOptions[iItem].sMenu, this, &CardForm::OnChooseOption);
+		this->pOptionItems[iItem] = this->GameMenu->Insert(this->StatisticsItem, pInfo->pOptions[iItem].sMenu, this, &CardForm::OnChooseOption);
 		if(this->Saved.Get(pInfo->sOption, pInfo->pOptions[0].iValue) == pInfo->pOptions[iItem].iValue)
 		{
 			this->iOption = iItem;
@@ -43,50 +35,31 @@ CardForm::CardForm(const CARDFORM *pInfo, CardGame *pRules) : Table(pRules, pInf
 	}
 	if(pInfo->iOptions)
 	{
-		pGame->AddSeparator();
+		this->GameMenu->InsertSeparator(this->StatisticsItem);
 	}
-	pGame->Add("S&tatistics...", this, &CardForm::OnStatistics);
-	pGame->AddSeparator();
-	pGame->Add("E&xit", this, &CardForm::OnExit);
-
-	ContextMenu *pMove = this->Bar.Add("&Move");
-	this->pUndo = pMove->Add("&Undo", this, &CardForm::OnUndo);
-	this->pUndo->SetShortcut(KEY_Z, KEYMOD_CTRL);
 	if(pInfo->sClick)
 	{
-		this->pClick = pMove->Add(pInfo->sClick, this, &CardForm::OnClickPile);
+		this->pClick = this->MoveMenu->Add(pInfo->sClick, this, &CardForm::OnClickPile);
 		this->pClick->SetShortcut(KEY_SPACE, 0);
 	}
 	if(pInfo->bMoveUp)
 	{
-		pMove->Add("All to the &foundations", this, &CardForm::OnMoveUp)->SetShortcut(KEY_F, KEYMOD_CTRL);
+		this->MoveMenu->Add("All to the &foundations", this, &CardForm::OnMoveUp)->SetShortcut(KEY_F, KEYMOD_CTRL);
 	}
-	pMove->Opening.Add(this, &CardForm::OnMoveOpening);
-
-	this->pHelpMenu = this->Bar.Add("&Help");
-	this->pHelpMenu->Add("&How to play", this, &CardForm::OnHelp)->SetShortcut(KEY_F1, 0);
-
-	this->SetMainMenu(&this->Bar);
-	this->SetStatusBar(&this->Status);
-	this->iScorePanel = this->Status.AddPanel(112);
-	this->iTimePanel = this->Status.AddPanel(72);
 	this->SetClientSize(pInfo->iWidth, pInfo->iHeight + MAINMENU_HEIGHT + STATUSBAR_HEIGHT);
-	this->Table.SetBounds(0, MAINMENU_HEIGHT, pInfo->iWidth, pInfo->iHeight);
+	this->Table.SetGame(pRules, pInfo->iWidth, pInfo->iHeight);
+	this->Table.SetSize(pInfo->iWidth, pInfo->iHeight);
 	this->Table.Changed.Add(this, &CardForm::OnChanged);
 	this->Table.Won.Add(this, &CardForm::OnWon);
-	this->Add(&this->Table);
-	this->Table.Focus();
-
-	this->Clock.Tick.Add(this, &CardForm::OnClock);
-	this->Clock.Start();
+	(void)this->Table.Focus();
 }
 
 int CardForm::Run(void)
 {
-	if(!this->Table.LoadCards(this->pInfo->sName))
+	if(!this->Table.LoadCards())
 	{
 		char sText[160];
-		snprintf(sText, sizeof(sText), "The pictures of the cards, AppData\\%s\\Cards.png:\n%s", this->pInfo->sName, this->Table.ErrorText());
+		snprintf(sText, sizeof(sText), "The pictures of the cards:\n%s", this->Table.ErrorText());
 		MessageBox::Show(NULL, sText, this->pInfo->sTitle, MB_OK, ICON_ERROR);
 		return 1;
 	}
@@ -126,7 +99,7 @@ void CardForm::ShowTime(void)
 	char sText[32];
 	const int iSeconds = this->Table.Seconds();
 	snprintf(sText, sizeof(sText), "%d:%02d", iSeconds / 60, iSeconds % 60);
-	this->Status.SetPanelText(this->iTimePanel, sText);
+	this->Status.SetPanelText(this->TimePanel, sText);
 }
 
 void CardForm::StatusText(char *sOut, uint uSize)
@@ -139,7 +112,7 @@ void CardForm::OnChanged(Component *pSender)
 {
 	char sText[128];
 	snprintf(sText, sizeof(sText), "Score %d", this->pRules->Score());
-	this->Status.SetPanelText(this->iScorePanel, sText);
+	this->Status.SetPanelText(this->ScorePanel, sText);
 	if(!this->pRules->IsWon() && this->pRules->IsLost())
 	{
 		strcpy(sText, "No moves are left. F2 starts a new game, Ctrl+Z takes back a move.");
@@ -224,7 +197,7 @@ void CardForm::OnStatistics(Component *pSender)
 
 void CardForm::OnMoveOpening(Component *pSender)
 {
-	this->pUndo->SetEnabled(this->pRules->CanUndo() && !this->pRules->IsWon());
+	this->UndoItem->SetEnabled(this->pRules->CanUndo() && !this->pRules->IsWon());
 	if(this->pClick)
 	{
 		this->pClick->SetEnabled(this->pRules->CanClick(this->pInfo->iClickPile) && !this->pRules->IsWon());

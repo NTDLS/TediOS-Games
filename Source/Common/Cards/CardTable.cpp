@@ -8,6 +8,7 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #include "../STDLib.H"
+#include "Resources.h"
 #include "CardTable.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -27,9 +28,9 @@
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-CardTable::CardTable(CardGame *pRules, int iWidth, int iHeight)
+CardTable::CardTable(void)
 {
-	this->pRules = pRules;
+	this->pRules = NULL;
 	this->bStarted = false;
 	this->uStarted = 0;
 	this->iSeconds = 0;
@@ -43,14 +44,22 @@ CardTable::CardTable(CardGame *pRules, int iWidth, int iHeight)
 	{
 		this->SetPlace(iPile, 0, 0, FRAME_NONE);
 	}
+}
+
+void CardTable::SetGame(CardGame *pRules, int iWidth, int iHeight)
+{
+	this->pRules = pRules;
 	this->SetResolution(iWidth, iHeight);
 }
 
-bool CardTable::LoadCards(const char *sGame)
+bool CardTable::LoadCards(void)
 {
-	char sPath[APPLICATION_MAX_PATH];
-	AppSettings::GetPath(sGame, "Cards.png", sPath);
-	return this->Pictures.Load(sPath, CARD_WIDTH, CARD_HEIGHT);
+	return LoadPictures(&this->Pictures);
+}
+
+bool CardTable::LoadPictures(SpriteSheet *pOut)
+{
+	return pOut->LoadMemory(Resources::CardPictures.Data(), Resources::CardPictures.Size(), CARD_WIDTH, CARD_HEIGHT);
 }
 
 void CardTable::SetPlace(int iPile, int iX, int iY, int iEmptyFrame)
@@ -477,6 +486,10 @@ void CardTable::OnRender(Painter *pPainter)
 	}
 
 	pPainter->FillRect(0, 0, this->ViewWidth(), this->ViewHeight(), COLOR_TABLE);
+	if(!this->pRules)
+	{
+		return; //It gets its size from the form before SetGame().
+	}
 	for(int iPile = 0; iPile < this->pRules->Piles(); iPile++)
 	{
 		this->DrawPile(pPainter, iPile);

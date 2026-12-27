@@ -1,0 +1,65 @@
+# What the card games have in common. The options of the game are added in front of StatisticsItem, see CardForm::CardForm().
+BorderStyle: Fixed
+CanMaximize: false
+ClientSize: [580, 520]
+Controls:
+  Bar:
+    Type: MainMenu
+    Items:
+      GameMenu:
+        Text: "&Game"
+        Items:
+          NewItem:
+            Text: "&New"
+            Shortcut: F2
+            Click: OnNew
+          AgainItem:
+            Text: "&Same game again"
+            Click: OnAgain
+          NumberItem:
+            Text: Game n&umber...
+            Shortcut: Ctrl+G
+            Click: OnNumber
+          Separator1:
+            Type: Separator
+          StatisticsItem:
+            Text: S&tatistics...
+            Click: OnStatistics
+          Separator2:
+            Type: Separator
+          ExitItem:
+            Text: E&xit
+            Click: OnExit
+      MoveMenu:
+        Text: "&Move"
+        Opening: OnMoveOpening
+        Items:
+          UndoItem:
+            Text: "&Undo"
+            Shortcut: Ctrl+Z
+            Click: OnUndo
+      HelpMenu:
+        Text: "&Help"
+        Items:
+          HowToPlayItem:
+            Text: "&How to play"
+            Shortcut: F1
+            Click: OnHelp
+          Separator3:
+            Type: Separator
+  Status:
+    Type: StatusBar
+    Panels:
+      ScorePanel:
+        Width: 112
+      TimePanel:
+        Width: 72
+  Table:
+    Type: CardTable
+    Include: CardTable.h
+    Location: [0, 22]
+    Size: [580, 476]
+  Clock:
+    Type: Timer
+    Enabled: true
+    Tick: OnClock
