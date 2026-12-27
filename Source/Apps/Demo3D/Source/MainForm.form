@@ -1,0 +1,51 @@
+Text: Demo3D
+ClientSize: [640, 526]
+Controls:
+  Bar:
+    Type: MainMenu
+    Items:
+      ViewMenu:
+        Text: "&View"
+        Opening: OnOpening
+        Items:
+          Turning:
+            Text: "&Turn the objects"
+            Shortcut: Ctrl+T
+            Click: OnTurning
+          OneCpu:
+            Text: Use &one CPU
+            Shortcut: Ctrl+O
+            Click: OnOneCpu
+          NoLimit:
+            Text: As many &frames as possible
+            Shortcut: Ctrl+F
+            Click: OnNoLimit
+          Separator1:
+            Type: Separator
+          RestartItem:
+            Text: Back to the &start
+            Click: OnRestart
+      HelpMenu:
+        Text: "&Help"
+        Items:
+          AboutItem:
+            Text: "&About Demo3D"
+            Click: OnAbout
+  Status:
+    Type: StatusBar
+    Text: Click to look around. W A S D walk.
+    Panels:
+      FramesPanel:
+        Width: 88
+      TrianglesPanel:
+        Width: 130
+  View:
+    Type: SceneView
+    Include: SceneView.h
+    Location: [0, 22]
+    Size: [640, 482]
+    Anchor: [Left, Top, Right, Bottom]
+  Second:
+    Type: Timer
+    Enabled: true
+    Tick: OnSecond

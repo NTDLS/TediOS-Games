@@ -9,6 +9,7 @@
 
 #include "Common/STDLib.H"
 #include "Common/sprintf.H"
+#include "Resources.h"
 #include "ChessView.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -43,9 +44,7 @@ ChessView::ChessView(void)
 
 bool ChessView::LoadPieces(void)
 {
-	char sPath[APPLICATION_MAX_PATH];
-	AppSettings::GetPath("Chess", "Pieces.png", sPath);
-	return this->Pictures.Load(sPath, CHESS_SQUARE, CHESS_SQUARE);
+	return this->Pictures.LoadMemory(Resources::Pieces.Data(), Resources::Pieces.Size(), CHESS_SQUARE, CHESS_SQUARE);
 }
 
 void ChessView::NewGame(uint uComputer, int iLevel)

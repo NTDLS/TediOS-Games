@@ -18,7 +18,8 @@
 
 class BlackjackView : public GameView {
 public:
-	BlackjackView(BlackjackGame *pRules);
+	BlackjackView(void);
+	void SetRules(BlackjackGame *pRules) { this->pRules = pRules; }	//Before it is displayed.
 
 	bool LoadCards(void);			//False: ErrorText() says why.
 	const char *ErrorText(void) const { return this->Pictures.ErrorText(); }

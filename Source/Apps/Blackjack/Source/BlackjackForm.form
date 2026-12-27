@@ -1,0 +1,142 @@
+Text: Blackjack
+BorderStyle: Fixed
+ClientSize: [760, 532]
+CanMaximize: false
+Controls:
+  Bar:
+    Type: MainMenu
+    Items:
+      GameMenu:
+        Text: "&Game"
+        Items:
+          LowerBetItem:
+            Text: Bet -10
+            Shortcut: Down
+            Click: OnButton
+          RaiseBetItem:
+            Text: Bet +10
+            Shortcut: Up
+            Click: OnButton
+          DealItem:
+            Text: Deal
+            Shortcut: F2
+            Click: OnButton
+          HitItem:
+            Text: Hit
+            Shortcut: H
+            Click: OnButton
+          StayItem:
+            Text: Stay
+            Shortcut: S
+            Click: OnButton
+          DoubleItem:
+            Text: Double
+            Shortcut: D
+            Click: OnButton
+          SplitItem:
+            Text: Split
+            Shortcut: P
+            Click: OnButton
+          Separator1:
+            Type: Separator
+          ResetItem:
+            Text: "&Reset the winnings"
+            Click: OnReset
+          ExitItem:
+            Text: E&xit
+            Click: OnExit
+      OptionsMenu:
+        Text: "&Options"
+        Opening: OnOptionsOpening
+        Items:
+          CoachItem:
+            Text: "&Teach the basic strategy"
+            Click: OnCoach
+          CountItem:
+            Text: Display the &count
+            Click: OnCount
+          Separator2:
+            Type: Separator
+          OneDeckItem:
+            Text: "&1 deck"
+            Click: OnDecks
+          TwoDecksItem:
+            Text: "&2 decks"
+            Click: OnDecks
+          FourDecksItem:
+            Text: "&4 decks"
+            Click: OnDecks
+          SixDecksItem:
+            Text: "&6 decks"
+            Click: OnDecks
+          EightDecksItem:
+            Text: "&8 decks"
+            Click: OnDecks
+      HelpMenu:
+        Text: "&Help"
+        Items:
+          HelpItem:
+            Text: "&How to play"
+            Shortcut: F1
+            Click: OnHelp
+          Separator3:
+            Type: Separator
+          AboutItem:
+            Text: "&About Blackjack"
+            Click: OnAbout
+  Status:
+    Type: StatusBar
+    Panels:
+      BetPanel:
+        Width: 88
+      SessionPanel:
+        Width: 136
+      TotalPanel:
+        Width: 136
+  View:
+    Type: BlackjackView
+    Include: BlackjackView.h
+    Location: [0, 22]
+    Size: [760, 440]
+  LowerBetButton:
+    Type: Button
+    Text: Bet -10
+    Location: [22, 472]
+    Size: [92, 28]
+    Click: OnButton
+  RaiseBetButton:
+    Type: Button
+    Text: Bet +10
+    Location: [126, 472]
+    Size: [92, 28]
+    Click: OnButton
+  DealButton:
+    Type: Button
+    Text: Deal
+    Location: [230, 472]
+    Size: [92, 28]
+    Click: OnButton
+  HitButton:
+    Type: Button
+    Text: Hit
+    Location: [334, 472]
+    Size: [92, 28]
+    Click: OnButton
+  StayButton:
+    Type: Button
+    Text: Stay
+    Location: [438, 472]
+    Size: [92, 28]
+    Click: OnButton
+  DoubleButton:
+    Type: Button
+    Text: Double
+    Location: [542, 472]
+    Size: [92, 28]
+    Click: OnButton
+  SplitButton:
+    Type: Button
+    Text: Split
+    Location: [646, 472]
+    Size: [92, 28]
+    Click: OnButton

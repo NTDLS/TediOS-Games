@@ -1,0 +1,44 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+#ifndef _CUBE_CUBEVIEW_H_
+#define _CUBE_CUBEVIEW_H_
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/*
+    CubeView: the cube, and the camera that looks at it.
+*/
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+#include "Common/Game3D/Game3D.h"
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+class CubeView : public GameView {
+public:
+	CubeView(void)
+	{
+		this->fAngle = 0.0f;
+		this->Cube.CreateBox(2.0f, 2.0f, 2.0f);
+		this->Scene.SetBackground(RGB(30, 60, 120), RGB(160, 190, 220));
+	}
+
+protected:
+	virtual void OnUpdate(float fSeconds)
+	{
+		this->fAngle = GameMath::WrapAngle(this->fAngle + fSeconds);
+	}
+
+	virtual void OnRender(Painter *pPainter)
+	{
+		this->Scene.Begin(this->Pixels(), this->ViewWidth(), this->ViewHeight());
+		this->Scene.LookAt(Vector3(0.0f, 2.0f, -5.0f), Vector3(0.0f, 0.0f, 0.0f));
+		this->Scene.Draw(&this->Cube, Matrix3D::RotateY(this->fAngle), RGB(230, 120, 40));
+		this->Scene.End();
+	}
+
+private:
+	Renderer3D Scene;
+	Mesh Cube;
+	float fAngle;
+};
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+#endif

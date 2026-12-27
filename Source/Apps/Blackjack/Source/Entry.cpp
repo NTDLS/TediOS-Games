@@ -12,93 +12,49 @@
 #include "Common/Game/Game.h"
 #include "BlackjackView.h"
 #include "TOSVersion.H"
+#include "BlackjackFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #define BUTTON_COUNT	7
-#define BUTTON_WIDTH	92
-#define BUTTON_GAP		12
-#define BAR_HEIGHT		48
 
-#define BUTTON_DEAL		2		//The index in gButtons.
+#define BUTTON_DEAL		2		//The index in pButtons and pItems.
 #define BUTTON_ACTION	3		//The first of the ACTION_*, in the same order.
-
-static const struct {
-	const char *sText;
-	uint uKey;
-} gButtons[BUTTON_COUNT] = {
-	{ "Bet -10", KEY_ARROWDOWN },
-	{ "Bet +10", KEY_ARROWUP },
-	{ "Deal", KEY_F2 },
-	{ "Hit", KEY_H },
-	{ "Stay", KEY_S },
-	{ "Double", KEY_D },
-	{ "Split", KEY_P }
-};
 
 static const int gDecks[] = { 1, 2, 4, 6, 8 };
 #define DECK_CHOICES	((int)(sizeof(gDecks) / sizeof(gDecks[0])))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-class BlackjackForm : public Form {
+class BlackjackForm : public BlackjackFormDesign {
 public:
-	BlackjackForm(void) : View(&this->Rules), Saved("Blackjack")
+	BlackjackForm(void) : Saved("Blackjack")
 	{
+		this->View.SetRules(&this->Rules);
 		this->iSession = 0;
 		this->bCoach = this->Saved.Get("coach", 0) != 0;
 		this->bCount = this->Saved.Get("count", 0) != 0;
 		this->Rules.SetDecks(this->Saved.Get("decks", 6));
-		this->SetText("Blackjack");
-		this->SetBorderStyle(FORMBORDER_FIXED);
-		this->SetCanMaximize(false);
-		this->SetClientSize(BLACKJACK_WIDTH, MAINMENU_HEIGHT + BLACKJACK_HEIGHT + BAR_HEIGHT + STATUSBAR_HEIGHT);
-
-		//The menu has the same as the buttons, for the keys.
-		ContextMenu *pGame = this->Bar.Add("&Game");
-		for(int iButton = 0; iButton < BUTTON_COUNT; iButton++)
-		{
-			this->pItems[iButton] = pGame->Add(gButtons[iButton].sText, this, &BlackjackForm::OnButton);
-			this->pItems[iButton]->SetShortcut(gButtons[iButton].uKey, 0);
-		}
-		pGame->AddSeparator();
-		pGame->Add("&Reset the winnings", this, &BlackjackForm::OnReset);
-		pGame->Add("E&xit", this, &BlackjackForm::OnExit);
-
-		ContextMenu *pOptions = this->Bar.Add("&Options");
-		this->pCoachItem = pOptions->Add("&Teach the basic strategy", this, &BlackjackForm::OnCoach);
-		this->pCountItem = pOptions->Add("Display the &count", this, &BlackjackForm::OnCount);
-		pOptions->AddSeparator();
-		for(int iItem = 0; iItem < DECK_CHOICES; iItem++)
-		{
-			char sText[24];
-			snprintf(sText, sizeof(sText), "&%d deck%s", gDecks[iItem], (gDecks[iItem] == 1) ? "" : "s");
-			this->pDeckItems[iItem] = pOptions->Add(sText, this, &BlackjackForm::OnDecks);
-		}
-		pOptions->Opening.Add(this, &BlackjackForm::OnOptionsOpening);
-		ContextMenu *pHelp = this->Bar.Add("&Help");
-		pHelp->Add("&How to play", this, &BlackjackForm::OnHelp)->SetShortcut(KEY_F1, 0);
-		pHelp->AddSeparator();
-		pHelp->Add("&About " TOS_APP_NAME, this, &BlackjackForm::OnAbout);
-		this->SetMainMenu(&this->Bar);
-
-		this->SetStatusBar(&this->Status);
-		this->iBetPanel = this->Status.AddPanel(88);
-		this->iSessionPanel = this->Status.AddPanel(136);
-		this->iTotalPanel = this->Status.AddPanel(136);
-
-		this->View.SetBounds(0, MAINMENU_HEIGHT, BLACKJACK_WIDTH, BLACKJACK_HEIGHT);
+		this->pItems[0] = this->LowerBetItem;
+		this->pItems[1] = this->RaiseBetItem;
+		this->pItems[2] = this->DealItem;
+		this->pItems[3] = this->HitItem;
+		this->pItems[4] = this->StayItem;
+		this->pItems[5] = this->DoubleItem;
+		this->pItems[6] = this->SplitItem;
+		this->pDeckItems[0] = this->OneDeckItem;
+		this->pDeckItems[1] = this->TwoDecksItem;
+		this->pDeckItems[2] = this->FourDecksItem;
+		this->pDeckItems[3] = this->SixDecksItem;
+		this->pDeckItems[4] = this->EightDecksItem;
 		this->View.DealerMoved.Add(this, &BlackjackForm::OnDealerMoved);
-		this->Add(&this->View);
-		const int iLeft = (BLACKJACK_WIDTH - BUTTON_COUNT * (BUTTON_WIDTH + BUTTON_GAP) + BUTTON_GAP) / 2;
-		for(int iButton = 0; iButton < BUTTON_COUNT; iButton++)
-		{
-			Button *pButton = &this->Buttons[iButton];
-			pButton->SetText(gButtons[iButton].sText);
-			pButton->SetBounds(iLeft + iButton * (BUTTON_WIDTH + BUTTON_GAP), MAINMENU_HEIGHT + BLACKJACK_HEIGHT + 10, BUTTON_WIDTH, BAR_HEIGHT - 20);
-			pButton->Click.Add(this, &BlackjackForm::OnButton);
-			this->Add(pButton);
-		}
+		this->pButtons[0] = &this->LowerBetButton;
+		this->pButtons[1] = &this->RaiseBetButton;
+		this->pButtons[2] = &this->DealButton;
+		this->pButtons[3] = &this->HitButton;
+		this->pButtons[4] = &this->StayButton;
+		this->pButtons[5] = &this->DoubleButton;
+		this->pButtons[6] = &this->SplitButton;
 		this->View.Focus();
 	}
 
@@ -107,7 +63,7 @@ public:
 		if(!this->View.LoadCards())
 		{
 			char sText[160];
-			snprintf(sText, sizeof(sText), "The pictures of the cards, AppData\\Blackjack\\Cards.png:\n%s", this->View.ErrorText());
+			snprintf(sText, sizeof(sText), "The pictures of the cards:\n%s", this->View.ErrorText());
 			MessageBox::Show(NULL, sText, "Blackjack", MB_OK, ICON_ERROR);
 			return 1;
 		}
@@ -124,16 +80,16 @@ private:
 		for(int iButton = 0; iButton < BUTTON_COUNT; iButton++)
 		{
 			const bool bEnabled = (iButton < BUTTON_ACTION) ? uPhase == PHASE_BET : this->Rules.Can((uint)(iButton - BUTTON_ACTION));
-			this->Buttons[iButton].SetEnabled(bEnabled);
+			this->pButtons[iButton]->SetEnabled(bEnabled);
 			this->pItems[iButton]->SetEnabled(bEnabled);
 		}
 		char sNumber[40];
 		snprintf(sNumber, sizeof(sNumber), "Bet %d", this->Rules.Bet());
-		this->Status.SetPanelText(this->iBetPanel, sNumber);
+		this->Status.SetPanelText(this->BetPanel, sNumber);
 		snprintf(sNumber, sizeof(sNumber), "Session %d", this->iSession);
-		this->Status.SetPanelText(this->iSessionPanel, sNumber);
+		this->Status.SetPanelText(this->SessionPanel, sNumber);
 		snprintf(sNumber, sizeof(sNumber), "All %d", this->Saved.Get("winnings"));
-		this->Status.SetPanelText(this->iTotalPanel, sNumber);
+		this->Status.SetPanelText(this->TotalPanel, sNumber);
 		this->Status.SetText(sText);
 		this->View.Refresh();
 	}
@@ -165,7 +121,7 @@ private:
 	void OnButton(Component *pSender)
 	{
 		int iButton = 0;
-		while(pSender != &this->Buttons[iButton] && pSender != this->pItems[iButton])
+		while(pSender != this->pButtons[iButton] && pSender != this->pItems[iButton])
 		{
 			iButton++;
 		}
@@ -208,8 +164,8 @@ private:
 
 	void OnOptionsOpening(Component *pSender)
 	{
-		this->pCoachItem->SetChecked(this->bCoach);
-		this->pCountItem->SetChecked(this->bCount);
+		this->CoachItem->SetChecked(this->bCoach);
+		this->CountItem->SetChecked(this->bCount);
 		for(int iItem = 0; iItem < DECK_CHOICES; iItem++)
 		{
 			this->pDeckItems[iItem]->SetChecked(gDecks[iItem] == this->Rules.Decks());
@@ -281,17 +237,9 @@ private:
 	}
 
 	BlackjackGame Rules;		//Before the view, which uses it.
-	BlackjackView View;
-	Button Buttons[BUTTON_COUNT];
-	MainMenu Bar;
-	StatusBar Status;
+	Button *pButtons[BUTTON_COUNT];
 	MenuItem *pItems[BUTTON_COUNT];
-	MenuItem *pCoachItem;
-	MenuItem *pCountItem;
 	MenuItem *pDeckItems[DECK_CHOICES];
-	int iBetPanel;
-	int iSessionPanel;
-	int iTotalPanel;
 	int iSession;
 	bool bCoach;
 	bool bCount;

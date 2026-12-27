@@ -1,0 +1,18 @@
+Text: Cube
+ClientSize: [480, 382]
+Controls:
+  Bar:
+    Type: MainMenu
+    Items:
+      HelpMenu:
+        Text: "&Help"
+        Items:
+          AboutItem:
+            Text: "&About Cube"
+            Click: OnAbout
+  View:
+    Type: CubeView
+    Include: CubeView.h
+    Location: [0, 22]
+    Size: [480, 360]
+    Anchor: [Left, Top, Right, Bottom]

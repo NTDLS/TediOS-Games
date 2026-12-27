@@ -26,9 +26,9 @@
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-BlackjackView::BlackjackView(BlackjackGame *pRules)
+BlackjackView::BlackjackView(void)
 {
-	this->pRules = pRules;
+	this->pRules = NULL;
 	this->bShowCount = false;
 	this->fWait = 0.0f;
 	this->SetResolution(BLACKJACK_WIDTH, BLACKJACK_HEIGHT);
@@ -36,9 +36,7 @@ BlackjackView::BlackjackView(BlackjackGame *pRules)
 
 bool BlackjackView::LoadCards(void)
 {
-	char sPath[APPLICATION_MAX_PATH];
-	AppSettings::GetPath("Blackjack", "Cards.png", sPath);
-	return this->Pictures.Load(sPath, CARD_WIDTH, CARD_HEIGHT);
+	return CardTable::LoadPictures(&this->Pictures);
 }
 
 void BlackjackView::SetShowCount(bool bShow)

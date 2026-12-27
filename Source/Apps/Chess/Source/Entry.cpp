@@ -12,69 +12,31 @@
 #include "Common/Game/Game.h"
 #include "ChessView.h"
 #include "TOSVersion.H"
+#include "ChessFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-static const char *gLevelNames[CHESS_LEVELS] = { "&Beginner", "&Easy", "&Medium", "&Hard" };
+static const char *gLevelNames[CHESS_LEVELS] = { "Beginner", "Easy", "Medium", "Hard" };
 
-static const struct {
-	const char *sText;
-	uint uComputer;				//The side it plays.
-} gSides[] = {
-	{ "Play &white", SIDE_BLACK },
-	{ "Play blac&k", SIDE_WHITE },
-	{ "&Two players", SIDE_NONE }
-};
-#define SIDE_COUNT		((int)(sizeof(gSides) / sizeof(gSides[0])))
+static const uint gComputerSides[] = { SIDE_BLACK, SIDE_WHITE, SIDE_NONE };	//The side that the computer plays, in the order of the menu.
+#define SIDE_COUNT		((int)(sizeof(gComputerSides) / sizeof(gComputerSides[0])))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-class ChessForm : public Form {
+class ChessForm : public ChessFormDesign {
 public:
 	ChessForm(void) : Saved("Chess")
 	{
 		this->iSide = GameMath::Clamp(this->Saved.Get("side", 0), 0, SIDE_COUNT - 1);
 		this->bCounted = false;
-		this->SetText("Chess");
-		this->SetMinimumSize(420, 340);
-		this->SetClientSize(CHESS_VIEW_WIDTH, MAINMENU_HEIGHT + CHESS_VIEW_HEIGHT + STATUSBAR_HEIGHT);
-
-		ContextMenu *pGame = this->Bar.Add("&Game");
-		pGame->Add("&New", this, &ChessForm::OnNew)->SetShortcut(KEY_F2, 0);
-		pGame->AddSeparator();
-		for(int iItem = 0; iItem < SIDE_COUNT; iItem++)
-		{
-			this->pSideItems[iItem] = pGame->Add(gSides[iItem].sText, this, &ChessForm::OnSide);
-		}
-		pGame->AddSeparator();
-		pGame->Add("&Statistics...", this, &ChessForm::OnStatistics);
-		pGame->AddSeparator();
-		pGame->Add("E&xit", this, &ChessForm::OnExit);
-		pGame->Opening.Add(this, &ChessForm::OnMenuOpening);
-
-		ContextMenu *pLevel = this->Bar.Add("&Level");
-		for(int iItem = 0; iItem < CHESS_LEVELS; iItem++)
-		{
-			this->pLevelItems[iItem] = pLevel->Add(gLevelNames[iItem], this, &ChessForm::OnLevel);
-		}
-		pLevel->Opening.Add(this, &ChessForm::OnMenuOpening);
-
-		ContextMenu *pMove = this->Bar.Add("&Move");
-		pMove->Add("&Take back", this, &ChessForm::OnTakeBack)->SetShortcut(KEY_Z, KEYMOD_CTRL);
-		pMove->Add("&Hint", this, &ChessForm::OnHint)->SetShortcut(KEY_H, 0);
-		pMove->Add("&Flip the board", this, &ChessForm::OnFlip)->SetShortcut(KEY_F, 0);
-		ContextMenu *pHelp = this->Bar.Add("&Help");
-		pHelp->Add("&How to play", this, &ChessForm::OnHelp)->SetShortcut(KEY_F1, 0);
-		pHelp->AddSeparator();
-		pHelp->Add("&About " TOS_APP_NAME, this, &ChessForm::OnAbout);
-		this->SetMainMenu(&this->Bar);
-		this->SetStatusBar(&this->Status);
-		this->iLevelPanel = this->Status.AddPanel(112);
-
-		this->View.SetBounds(0, MAINMENU_HEIGHT, CHESS_VIEW_WIDTH, CHESS_VIEW_HEIGHT);
-		this->View.SetAnchor(ANCHOR_LEFT | ANCHOR_TOP | ANCHOR_RIGHT | ANCHOR_BOTTOM);
+		this->pSideItems[0] = this->WhiteItem;
+		this->pSideItems[1] = this->BlackItem;
+		this->pSideItems[2] = this->TwoPlayersItem;
+		this->pLevelItems[0] = this->BeginnerItem;
+		this->pLevelItems[1] = this->EasyItem;
+		this->pLevelItems[2] = this->MediumItem;
+		this->pLevelItems[3] = this->HardItem;
 		this->View.Changed.Add(this, &ChessForm::OnChanged);
-		this->Add(&this->View);
 		this->View.Focus();
 	}
 
@@ -83,7 +45,7 @@ public:
 		if(!this->View.LoadPieces())
 		{
 			char sText[160];
-			snprintf(sText, sizeof(sText), "The pictures of the pieces, AppData\\Chess\\Pieces.png:\n%s", this->View.ErrorText());
+			snprintf(sText, sizeof(sText), "The pictures of the pieces:\n%s", this->View.ErrorText());
 			MessageBox::Show(NULL, sText, "Chess", MB_OK, ICON_ERROR);
 			return 1;
 		}
@@ -97,7 +59,7 @@ private:
 	void OnNew(Component *pSender)
 	{
 		this->bCounted = false;
-		this->View.NewGame(gSides[this->iSide].uComputer, this->View.Level());
+		this->View.NewGame(gComputerSides[this->iSide], this->View.Level());
 	}
 
 	//Whose turn it is, or how the game ended.
@@ -128,7 +90,7 @@ private:
 			snprintf(sText, sizeof(sText), "%s%s", bAlone ? (bBlack ? "Black to move." : "White to move.") : "Your move.", this->View.InCheck() ? " Check!" : "");
 		}
 		this->Status.SetText(sText);
-		this->Status.SetPanelText(this->iLevelPanel, bAlone ? "Two players" : gLevelNames[this->View.Level()] + 1);
+		this->Status.SetPanelText(this->LevelPanel, bAlone ? "Two players" : gLevelNames[this->View.Level()]);
 	}
 
 	//Once for each game against the computer. Taking back the last move does not count it again.
@@ -202,7 +164,7 @@ private:
 				iCounts[iResult] = this->Saved.Get(sKey);
 			}
 			const int iLength = strlen(sText);
-			snprintf(sText + iLength, sizeof(sText) - iLength, "\n%s: %d won, %d lost, %d drawn", gLevelNames[iLevel] + 1, iCounts[0], iCounts[1], iCounts[2]);
+			snprintf(sText + iLength, sizeof(sText) - iLength, "\n%s: %d won, %d lost, %d drawn", gLevelNames[iLevel], iCounts[0], iCounts[1], iCounts[2]);
 		}
 		MessageBox::Show(this, sText, "Statistics");
 	}
@@ -234,13 +196,9 @@ private:
 			"any time. On Hard, the computer thinks for 4 seconds.", "How to play");
 	}
 
-	ChessView View;
-	MainMenu Bar;
-	StatusBar Status;
 	MenuItem *pSideItems[SIDE_COUNT];
 	MenuItem *pLevelItems[CHESS_LEVELS];
-	int iLevelPanel;
-	int iSide;					//The index in gSides.
+	int iSide;					//The index in gComputerSides.
 	bool bCounted;				//This game is in the statistics.
 	AppSettings Saved;
 };

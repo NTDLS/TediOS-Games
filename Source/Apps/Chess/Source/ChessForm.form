@@ -1,0 +1,90 @@
+Text: Chess
+ClientSize: [750, 604]
+MinimumSize: [420, 340]
+Controls:
+  Bar:
+    Type: MainMenu
+    Items:
+      GameMenu:
+        Text: "&Game"
+        Opening: OnMenuOpening
+        Items:
+          NewItem:
+            Text: "&New"
+            Shortcut: F2
+            Click: OnNew
+          Separator1:
+            Type: Separator
+          WhiteItem:
+            Text: Play &white
+            Click: OnSide
+          BlackItem:
+            Text: Play blac&k
+            Click: OnSide
+          TwoPlayersItem:
+            Text: "&Two players"
+            Click: OnSide
+          Separator2:
+            Type: Separator
+          StatisticsItem:
+            Text: "&Statistics..."
+            Click: OnStatistics
+          Separator3:
+            Type: Separator
+          ExitItem:
+            Text: E&xit
+            Click: OnExit
+      LevelMenu:
+        Text: "&Level"
+        Opening: OnMenuOpening
+        Items:
+          BeginnerItem:
+            Text: "&Beginner"
+            Click: OnLevel
+          EasyItem:
+            Text: "&Easy"
+            Click: OnLevel
+          MediumItem:
+            Text: "&Medium"
+            Click: OnLevel
+          HardItem:
+            Text: "&Hard"
+            Click: OnLevel
+      MoveMenu:
+        Text: "&Move"
+        Items:
+          TakeBackItem:
+            Text: "&Take back"
+            Shortcut: Ctrl+Z
+            Click: OnTakeBack
+          HintItem:
+            Text: "&Hint"
+            Shortcut: H
+            Click: OnHint
+          FlipItem:
+            Text: "&Flip the board"
+            Shortcut: F
+            Click: OnFlip
+      HelpMenu:
+        Text: "&Help"
+        Items:
+          HelpItem:
+            Text: "&How to play"
+            Shortcut: F1
+            Click: OnHelp
+          Separator4:
+            Type: Separator
+          AboutItem:
+            Text: "&About Chess"
+            Click: OnAbout
+  Status:
+    Type: StatusBar
+    Panels:
+      LevelPanel:
+        Width: 112
+  View:
+    Type: ChessView
+    Include: ChessView.h
+    Location: [0, 22]
+    Size: [750, 560]
+    Anchor: [Left, Top, Right, Bottom]

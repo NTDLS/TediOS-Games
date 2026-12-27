@@ -40,8 +40,7 @@ class CruelForm : public CardForm {
 public:
 	CruelForm(void) : CardForm(&gCruel, &this->Rules)
 	{
-		this->pHelpMenu->AddSeparator();
-		this->pHelpMenu->Add("&About " TOS_APP_NAME, this, &CruelForm::OnAbout);
+		this->HelpMenu->Add("&About " TOS_APP_NAME, this, &CruelForm::OnAbout);
 
 		for(int iSuit = 0; iSuit < 4; iSuit++)
 		{
