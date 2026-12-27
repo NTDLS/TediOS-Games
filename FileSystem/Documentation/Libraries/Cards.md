@@ -68,16 +68,20 @@ A test needs no form: `Deal()`, `Move()`, `Click()` and `Undo()` do all that the
 
 | Member | What it does |
 |---|---|
+| `void SetGame(CardGame *pRules, int iWidth, int iHeight)` | First of all: the rules, and the size of the table. The rules may not be ready yet, `Deal()` uses them first |
 | `void SetPlace(int iPile, int iX, int iY, int iEmptyFrame)` | Where a pile is, and what is seen when it is empty, like `FRAME_EMPTY` |
 | `void SetColumn(int iPile, int iBottom)` | The cards go down, and get closer when they would go below `iBottom` |
 | `void SetFan(int iPile)` | The last three cards are next to each other |
 | `void SetGoal(int iPile)` | Its cards jump off the table after a win |
-| `bool LoadCards(const char *sGame)`<br>`const char *ErrorText() const` | The pictures, from this directory of `AppData`. `false`: `ErrorText()` says why |
+| `bool LoadCards()`<br>`const char *ErrorText() const` | The pictures. `false`: `ErrorText()` says why |
+| `static bool LoadPictures(SpriteSheet *pOut)` | The same pictures for a game that draws its cards itself, like Blackjack: a [SpriteSheet](Game.md#spritesheet) with the frames below |
 | `void Deal(uint uSeed)`<br>`void Undo()`<br>`void ClickPile(int iPile)` | Like those of `CardGame`, and draws it. With these the table knows that something changed |
 | `void MoveAllUp()` | All cards that fit go to the foundations |
 | `int Seconds()` | Since the first move, until the game was won |
 | `Changed` | Event: a card was moved |
-| `Won` | Event: the game was won |`CardTable(CardGame *pRules, int iWidth, int iHeight)` makes a table of this size. It is a [GameView](Game.md#gameview).
+| `Won` | Event: the game was won |
+
+It is a [GameView](Game.md#gameview), so a [form](../Guide/Forms.md#your-own-controls) can have it as a control of its own, with `Type: CardTable` and `Include: Common/Cards/CardTable.h`.
 
 | Constant | Value | Meaning |
 |---|---|---|
@@ -91,7 +95,7 @@ A test needs no form: `Deal()`, `Move()`, `Click()` and `Undo()` do all that the
 | `FRAME_FOUNDATION` | 54 | One for each suit, 54 to 57 |
 | `FRAME_AGAIN` | 58 | For an empty pile that can be clicked, like to turn the stock over |
 
-A card has `CARD_WIDTH` (80) * `CARD_HEIGHT` (112) pixels. The pictures are in `AppData\<game>\Cards.png`, each game has its own file. The 52 cards come
+A card has `CARD_WIDTH` (80) * `CARD_HEIGHT` (112) pixels. The pictures are in `Source\Common\Cards\Cards.png`, and compiled into the library, so all games have the same. The 52 cards come
 first, from the ace to the king of spades, hearts, diamonds and clubs, then the back and the empty places.
 
 ## CardForm
@@ -106,7 +110,9 @@ application is the number of the game.
 | `void OnOption(int iValue)` | To override: the user has chosen an option. Before the cards are dealt |
 | `void StatusText(char *sOut, uint uSize)` | To override: the line at the bottom, while a game is played |
 | `CardTable Table` | The table, for the places of the piles |
-| `ContextMenu *pHelpMenu` | For what the game adds to the menu *Help* |
+| `ContextMenu *HelpMenu` | For what the game adds to the menu *Help* |
+
+These two, and the rest that is on the form, are in `CardForm.form`, from which the build makes `CardFormDesign`. The constructor adds what is different for each game, like its options in the menu *Game*.
 
 | Member of `CARDFORM` | Meaning |
 |---|---|

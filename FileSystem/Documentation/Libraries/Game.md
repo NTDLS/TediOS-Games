@@ -136,7 +136,7 @@ Many pictures of one size in one file, numbered from left to right and top to bo
 | Member | What it does |
 |---|---|
 | `bool Load(const char *sPath, int iFrameWidth, int iFrameHeight)` | A PNG or BMP. `false`: `ErrorText()` says why |
-| `bool LoadMemory(const void *pData, uint uSize, int iFrameWidth, int iFrameHeight)` | The bytes of such a file |
+| `bool LoadMemory(const void *pData, uint uSize, int iFrameWidth, int iFrameHeight)` | The bytes of such a file, like those of a resource |
 | `bool Create(int iFrameWidth, int iFrameHeight, int iColumns, int iRows = 1)` | Transparent, to draw on with `Picture()` |
 | `void Draw(Painter *pPainter, int iFrame, int iX, int iY, uint uOpacity = 255) const` | One of them |
 | `void Draw(Painter *pPainter, int iFrame, const Rect &rTarget, uint uOpacity = 255) const` | Stretched |
@@ -188,5 +188,5 @@ Draws a snake that moves smoothly from cell to cell, for Snake and Rattler Race.
 
 ## Scores and settings
 
-[AppSettings](../API/Settings.md) keeps them. It is part of the API, so every application can use it, not only games. Files that a game comes
-with, like pictures, go into `FileSystem\AppData\<game>` of the source.
+[AppSettings](../API/Settings.md) keeps them. It is part of the API, so every application can use it, not only games. The pictures and sounds of a game
+are [resources](../Guide/Resources.md), compiled into it: `Hero.LoadMemory(Resources::Hero.Data(), Resources::Hero.Size(), 32, 32)`.
