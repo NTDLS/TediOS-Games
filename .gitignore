@@ -38,4 +38,4 @@ Emulators/VirtualBox/*
 /FileSystem/Development/
 
 # Models, not objects of the compiler.
-!/FileSystem/AppData/ModelView/*.obj
+!/FileSystem/Apps/ModelView/*.obj

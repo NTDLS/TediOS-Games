@@ -92,7 +92,7 @@ like `MazeRenderer` in `Source/Apps/Maze`.
 ### Models from files
 
 ```cpp
-if(!this->Model.Load("C:\\AppData\\MyGame\\Ship.obj"))
+if(!this->Model.Load("C:\\Apps\\MyGame\\Ship.obj"))
 {
 	MessageBox::Show(this, this->Model.ErrorText(), "MyGame", MB_OK, ICON_ERROR);
 }

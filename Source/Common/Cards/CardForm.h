@@ -30,7 +30,7 @@ typedef struct _tag_CardOption {
 } CARDOPTION;
 
 typedef struct _tag_CardFormInfo {
-	const char *sName;				//Of the directory in AppData, for its Settings.yaml.
+	const char *sName;				//Of the application, for its Settings.yaml.
 	const char *sTitle;
 	const char *sHelp;				//How to play.
 	int iWidth;						//Of the table.

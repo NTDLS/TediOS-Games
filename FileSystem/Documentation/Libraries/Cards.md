@@ -116,7 +116,7 @@ These two, and the rest that is on the form, are in `CardForm.form`, from which 
 
 | Member of `CARDFORM` | Meaning |
 |---|---|
-| `const char *sName` | The directory in `AppData` |
+| `const char *sName` | Of the application, for its [settings](../API/Settings.md) |
 | `const char *sTitle`<br>`const char *sHelp` | The title of the form, and how to play |
 | `int iWidth`<br>`int iHeight` | The size of the table |
 | `const char *sOption` | The name of the option in `Settings.yaml`, `NULL` if there are none |

@@ -5,7 +5,7 @@
 /*
     ModelView: displays 3D models from OBJ files. The arrows go to the other models of the directory.
 
-        MODELVIEW         Starts with the models in AppData\ModelView.
+        MODELVIEW         Starts with the models that are next to it.
         MODELVIEW <file>  Displays this one. The path can be relative.
 */
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
