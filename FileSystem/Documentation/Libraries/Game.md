@@ -65,20 +65,20 @@ A [Control](../Controls/Control.md) that is drawn again 60 times a second.
 
 | Member | What it does |
 |---|---|
-| `OnUpdate(fSeconds)` | Virtual: moves everything. `fSeconds` is the time since the last frame, at most `GAMEVIEW_MAX_STEP` (0.1) |
-| `OnRender(pPainter)` | Virtual: draws all of it |
-| `Pixels()` | For `OnRender()`: the picture itself, `ViewWidth()` * `ViewHeight()` of 0x00RRGGBB |
-| `Start()`, `Stop()`, `IsRunning()` | Stopped at first. The last frame stays after `Stop()` |
-| `RenderNow()` | Draws one frame, for a game that only changes after a move |
-| `SetResolution(iWidth, iHeight)` | A picture with this size, stretched to the control with black bars. 0, 0 is the size of the control |
-| `SetFrameRate(iFrames)` | For each second, 0 is as many as possible |
-| `FramesPerSecond()` | In the last second |
-| `IsKeyDown(uKey)` | A `KEY_*` is held down. For what one press does, use `OnKeyDown()` like in every control |
-| `DrawMessage(pPainter, sTitle, sText)` | Large text in the middle and a line below it, on a dark band: for a pause or the end of a game |
-| `HasKeyboard()` | `false` while another form is active: time for a pause |
-| `CaptureMouse()`, `ReleaseMouse()`, `IsMouseCaptured()` | Hides the pointer, to look around with the mouse. Clicks still come to this control. Let Esc release it |
-| `MouseMoveX()`, `MouseMoveY()` | How far the captured mouse moved since the last frame |
-| `ToViewX(iX)`, `ToViewY(iY)` | A place of a mouse event as one in the picture |
+| `void OnUpdate(float fSeconds)` | Virtual: moves everything. `fSeconds` is the time since the last frame, at most `GAMEVIEW_MAX_STEP` (0.1) |
+| `void OnRender(Painter *pPainter)` | Virtual: draws all of it |
+| `uint *Pixels()`<br>`int ViewWidth()`<br>`int ViewHeight()` | For `OnRender()`: the picture itself, `ViewWidth()` * `ViewHeight()` pixels of 0x00RRGGBB |
+| `void Start()`<br>`void Stop()`<br>`bool IsRunning()` | Stopped at first. The last frame stays after `Stop()` |
+| `void RenderNow()` | Draws one frame, for a game that only changes after a move |
+| `void SetResolution(int iWidth, int iHeight)` | A picture with this size, stretched to the control with black bars. 0, 0 is the size of the control |
+| `void SetFrameRate(int iFrames)` | For each second, 0 is as many as possible |
+| `int FramesPerSecond()` | In the last second |
+| `bool IsKeyDown(uint uKey)` | A `KEY_*` is held down. For what one press does, use `OnKeyDown()` like in every control |
+| `void DrawMessage(Painter *pPainter, const char *sTitle, const char *sText)` | Large text in the middle and a line below it, on a dark band: for a pause or the end of a game |
+| `bool HasKeyboard()` | `false` while another form is active: time for a pause |
+| `bool CaptureMouse()`<br>`void ReleaseMouse()`<br>`bool IsMouseCaptured()` | Hides the pointer, to look around with the mouse. Clicks still come to this control. Let Esc release it |
+| `int MouseMoveX()`<br>`int MouseMoveY()` | How far the captured mouse moved since the last frame |
+| `int ToViewX(int iX)`<br>`int ToViewY(int iY)` | A place of a mouse event as one in the picture |
 
 Under Hyper-V there are about 64 frames a second at most, because its timer only comes that often.
 
@@ -88,19 +88,36 @@ Angles are in radians: `PI` is half a turn, `TWO_PI` a whole one.
 
 | Member | What it does |
 |---|---|
-| `Sin`, `Cos`, `Tan`, `Atan2`, `Sqrt` | With `float`. About a hundred cycles each |
-| `Round`, `Floor` | To an `int`, the nearest or the one below |
-| `Abs`, `Min`, `Max`, `Clamp` | For `int` and `float` |
-| `Lerp(fFrom, fTo, fPart)` | Between two values, 0 to 1 |
-| `WrapAngle(fAngle)` | The same direction, from -PI to PI |
-| `Shade(uColor, uLight)` | Darker: 256 is the color as it is, 0 black |
-| `MixColors(uFrom, uTo, uPart)` | Between two colors, 0 to 256 |
+| `float Sin(float fAngle)`<br>`float Cos(float fAngle)`<br>`float Tan(float fAngle)`<br>`float Atan2(float fY, float fX)`<br>`float Sqrt(float fValue)` | About a hundred cycles each. `Atan2()` is the angle of the direction (`fX`, `fY`), from -PI to PI |
+| `int Round(float fValue)`<br>`int Floor(float fValue)` | The nearest whole number, or the one below: `Floor(-0.5f)` is -1, a cast makes it 0 |
+| `float Abs(float fValue)`<br>`int Abs(int iValue)`<br>`float Min(float fA, float fB)`<br>`int Min(int iA, int iB)`<br>`float Max(float fA, float fB)`<br>`int Max(int iA, int iB)`<br>`float Clamp(float fValue, float fMin, float fMax)`<br>`int Clamp(int iValue, int iMin, int iMax)` | `Clamp()` keeps a value between two others |
+| `float Lerp(float fFrom, float fTo, float fPart)` | Between two values, 0 to 1 |
+| `float WrapAngle(float fAngle)` | The same direction, from -PI to PI |
+| `uint Shade(uint uColor, uint uLight)` | Darker: 256 is the color as it is, 0 black |
+| `uint MixColors(uint uFrom, uint uTo, uint uPart)` | Between two colors, 0 to 256 |
 
-`Vector2` is a place or a direction, with `fX` and `fY`: `+`, `-`, `*`, `Dot()`, `Length()`, `Normalized()`, `Rotated(fAngle)`, `Angle()` and
-`Vector2::FromAngle(fAngle)`.
+They are in the namespace `GameMath`.
 
-`Random` gives other numbers every time, or with `Random(uSeed)` and `SetSeed(uSeed)` always the same: `Next()` is any number,
-`Range(iMin, iMax)` includes both, `Float()` is below 1, `Chance(iPercent)` is a `bool`, and `Shuffle(pItems, iCount)` mixes an array of `int`.
+| Member of `Vector2`, a place or a direction | What it does |
+|---|---|
+| `Vector2()`<br>`Vector2(float fX, float fY)` | One |
+| `float fX`<br>`float fY` | To the right, and down |
+| `+`, `-`, `*` | Adds or subtracts another one, or multiplies with a `float` |
+| `float Length() const` | How long it is |
+| `Vector2 Normalized() const` | The same direction with a length of 1. (0, 0) stays what it is |
+| `float Dot(const Vector2 &vOther) const` | With two of length 1: 1 for the same direction, 0 for a right angle, -1 for the opposite |
+| `Vector2 Rotated(float fAngle) const` | Turned by an angle |
+| `float Angle() const`<br>`static Vector2 FromAngle(float fAngle)` | The angle of the direction, and the direction of an angle, with a length of 1 |
+
+| Member of `Random` | What it does |
+|---|---|
+| `Random()` | Other numbers every time |
+| `Random(uint uSeed)`<br>`void SetSeed(uint uSeed)` | Always the same numbers |
+| `uint Next()` | Any 32 bits |
+| `int Range(int iMin, int iMax)` | From `iMin` to `iMax`, including both |
+| `float Float()` | From 0 up to 1, never 1 itself |
+| `bool Chance(int iPercent)` | `true` in so many of 100 cases |
+| `void Shuffle(int *pItems, int iCount)` | Mixes an array |
 
 ### Optimization and SSE
 
@@ -118,12 +135,14 @@ Many pictures of one size in one file, numbered from left to right and top to bo
 
 | Member | What it does |
 |---|---|
-| `Load(sPath, iFrameWidth, iFrameHeight)` | A PNG or BMP. `false`: `ErrorText()` says why |
-| `LoadMemory(pData, uSize, iFrameWidth, iFrameHeight)` | The bytes of such a file |
-| `Create(iFrameWidth, iFrameHeight, iColumns, iRows = 1)` | Transparent, to draw on with `Picture()` |
-| `Draw(pPainter, iFrame, iX, iY, uOpacity = 255)` | One of them |
-| `Draw(pPainter, iFrame, rTarget, uOpacity = 255)` | Stretched |
-| `Count()`, `FrameWidth()`, `FrameHeight()`, `FrameRect(iFrame)` | What it has |
+| `bool Load(const char *sPath, int iFrameWidth, int iFrameHeight)` | A PNG or BMP. `false`: `ErrorText()` says why |
+| `bool LoadMemory(const void *pData, uint uSize, int iFrameWidth, int iFrameHeight)` | The bytes of such a file |
+| `bool Create(int iFrameWidth, int iFrameHeight, int iColumns, int iRows = 1)` | Transparent, to draw on with `Picture()` |
+| `void Draw(Painter *pPainter, int iFrame, int iX, int iY, uint uOpacity = 255) const` | One of them |
+| `void Draw(Painter *pPainter, int iFrame, const Rect &rTarget, uint uOpacity = 255) const` | Stretched |
+| `int Count() const`<br>`int FrameWidth() const`<br>`int FrameHeight() const`<br>`Rect FrameRect(int iFrame) const` | What it has |
+| `bool IsEmpty() const`<br>`const char *ErrorText() const` | Nothing was loaded, and why |
+| `Image *Picture()`<br>`const Image *Picture() const` | The [Image](Imaging.md) with all frames |
 
 ## Texture
 
@@ -132,17 +151,21 @@ made smaller.
 
 | Member | What it does |
 |---|---|
-| `Load(sPath)`, `Create(pImage)` | From a file or an [Image](Imaging.md) |
-| `Create(pImage, rPart)` | Only a part, for a file with many textures |
-| `Create(iWidth, iHeight, uColor = 0)` | To draw on with `Pixels()` |
-| `GetPixel(iX, iY)` | Any place, also outside |
-| `Width()`, `Height()`, `WidthBits()`, `HeightBits()` | `Width()` is `1 << WidthBits()` |
+| `bool Load(const char *sPath)`<br>`bool Create(const Image *pImage)` | From a file or an [Image](Imaging.md) |
+| `bool Create(const Image *pImage, const Rect &rPart)` | Only a part, for a file with many textures |
+| `bool Create(int iWidth, int iHeight, uint uColor = 0)` | To draw on with `Pixels()` |
+| `uint GetPixel(int iX, int iY) const` | Any place, also outside |
+| `int Width() const`<br>`int Height() const`<br>`uint WidthBits() const`<br>`uint HeightBits() const` | `Width()` is `1 << WidthBits()` |
+| `uint *Pixels()`<br>`const uint *Pixels() const`<br>`bool IsEmpty() const` | The pixels, line by line, and whether there are any |
 
 ## WorkerPool
 
-`Run(pProc, pContext, iCount)` calls a function for every number from 0 to `iCount - 1`, on all CPUs at once, and returns when all are done. Each
-number may only change what belongs to it, like one band of a picture, and can not use the forms. `SetThreads(iThreads)` sets how many CPUs
-it uses, 0 for all, and `Threads()` tells it. The most is `WORKERS_MAX` (15) and the caller.
+| Member | What it does |
+|---|---|
+| `void Run(WORKPROC pProc, void *pContext, int iCount)` | Calls a function for every number from 0 to `iCount - 1`, on all CPUs at once. Returns when all are done |
+| `void SetThreads(int iThreads)`<br>`int Threads()` | How many CPUs it uses, from the next `Run()` on. 0 for all, the default. The most is `WORKERS_MAX` (15) and the caller |
+
+The function is a `WORKPROC`, `void Work(void *pContext, int iPart)`. Each number may only change what belongs to it, like one band of a picture, and can not use the forms.
 
 `Run()` wakes all its threads with one system call, since every system call waits in line for the first CPU.
 
@@ -155,10 +178,13 @@ Draws a snake that moves smoothly from cell to cell, for Snake and Rattler Race.
 
 | Member | What it does |
 |---|---|
-| `SnakeArt(uColor, uDark)` | The colors, from the head to the end |
-| `Draw(pPainter, pCells, iLength, pOldTail, pGoing, fPart, fTime, uLook)` | `pCells` starts with the head. `fPart` is how much of the last step it has moved. `SNAKELOOK_ALIVE`, `SNAKELOOK_DEAD` or `SNAKELOOK_BLINK` |
-| `DrawApple(pPainter, pCell, uColor)` | An apple |
-| `Middle(iCell)` | The middle of a cell in the picture. A cell has `SNAKE_CELL_SIZE` (20) pixels |
+| `SnakeArt(uint uColor, uint uDark)` | The colors, from the head to the end |
+| `void Draw(Painter *pPainter, const SNAKECELL *pCells, int iLength, const SNAKECELL *pOldTail, const SNAKECELL *pGoing, float fPart, float fTime, uint uLook)` | `pCells` starts with the head. `fPart` is how much of the last step it has moved. `SNAKELOOK_ALIVE`, `SNAKELOOK_DEAD` or `SNAKELOOK_BLINK` |
+| `static void DrawApple(Painter *pPainter, const SNAKECELL *pCell, uint uColor)` | An apple |
+| `static float Middle(int iCell)` | The middle of a cell in the picture. A cell has `SNAKE_CELL_SIZE` (20) pixels |
+| Member of `SNAKECELL` | Meaning |
+|---|---|
+| `int iX`<br>`int iY` | The column and the row, from 0 |
 
 ## Scores and settings
 
