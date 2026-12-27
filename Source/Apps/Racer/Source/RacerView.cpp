@@ -22,10 +22,9 @@
 #define COLOR_BAD		RGB(255, 90, 80)
 
 static const struct {
-	const char *sText;
 	int iWidth;
 	int iHeight;
-} gSizes[VIEW_SIZES] = { { "480 x 300", 480, 300 }, { "640 x 400", 640, 400 }, { "960 x 600", 960, 600 }, { "1280 x 800", 1280, 800 } };
+} gSizes[VIEW_SIZES] = { { 480, 300 }, { 640, 400 }, { 960, 600 }, { 1280, 800 } };
 
 static const char *gLevels[4] = { "Easy", "Normal", "Hard", "Champion" };
 static const int gLapChoices[4] = { 1, 3, 5, 10 };
@@ -71,15 +70,10 @@ RacerView::RacerView(void) : Saved("Racer")
 	this->iWatchedCar = 1;
 	this->bBestLap = false;
 	this->sMessage[0] = '\0';
-	this->SetSize(GameMath::Clamp(this->Saved.Get("size", 2), 0, VIEW_SIZES - 1));
+	this->SetPictureSize(GameMath::Clamp(this->Saved.Get("size", 2), 0, VIEW_SIZES - 1));
 }
 
-const char *RacerView::SizeText(int iSize)
-{
-	return gSizes[iSize].sText;
-}
-
-void RacerView::SetSize(int iSize)
+void RacerView::SetPictureSize(int iSize)
 {
 	this->iSize = iSize;
 	this->SetResolution(gSizes[iSize].iWidth, gSizes[iSize].iHeight);

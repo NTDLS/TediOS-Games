@@ -44,8 +44,7 @@ class SpiderForm : public CardForm {
 public:
 	SpiderForm(void) : CardForm(&gSpider, &this->Rules)
 	{
-		this->pHelpMenu->AddSeparator();
-		this->pHelpMenu->Add("&About " TOS_APP_NAME, this, &SpiderForm::OnAbout);
+		this->HelpMenu->Add("&About " TOS_APP_NAME, this, &SpiderForm::OnAbout);
 
 		this->Table.SetPlace(PILE_STOCK, TABLE_GAP, TABLE_GAP, FRAME_EMPTY);
 		for(int iPile = 0; iPile < 8; iPile++)

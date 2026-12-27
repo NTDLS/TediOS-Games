@@ -1,0 +1,5 @@
+icon: [Icons/Snake_16.png, Icons/Snake_32.png]
+files:
+  Apple: Sounds/Apple.wav
+  Bonus: Sounds/Bonus.wav
+  Crash: Sounds/Crash.wav

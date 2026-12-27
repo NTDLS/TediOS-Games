@@ -1,0 +1,57 @@
+Text: Snake
+ClientSize: [640, 484]
+MinimumSize: [320, 220]
+Controls:
+  Bar:
+    Type: MainMenu
+    Items:
+      GameMenu:
+        Text: "&Game"
+        Items:
+          NewItem:
+            Text: "&New"
+            Shortcut: F2
+            Click: OnNew
+          PauseItem:
+            Text: "&Pause"
+            Click: OnPause
+          Separator1:
+            Type: Separator
+          SlowItem:
+            Text: "&Slow"
+            Click: OnSpeed
+          NormalItem:
+            Text: "&Normal"
+            Click: OnSpeed
+          FastItem:
+            Text: "&Fast"
+            Click: OnSpeed
+          Separator2:
+            Type: Separator
+          WallsItem:
+            Text: "&Walls"
+            Click: OnWalls
+          Separator3:
+            Type: Separator
+          ExitItem:
+            Text: E&xit
+            Click: OnExit
+      HelpMenu:
+        Text: "&Help"
+        Items:
+          AboutItem:
+            Text: "&About Snake"
+            Click: OnAbout
+  Status:
+    Type: StatusBar
+    Panels:
+      LengthPanel:
+        Width: 112
+      BestPanel:
+        Width: 112
+  View:
+    Type: SnakeView
+    Include: SnakeView.h
+    Location: [0, 22]
+    Size: [640, 440]
+    Anchor: [Left, Top, Right, Bottom]

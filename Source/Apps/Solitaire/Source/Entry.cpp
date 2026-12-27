@@ -41,8 +41,7 @@ class SolitaireForm : public CardForm {
 public:
 	SolitaireForm(void) : CardForm(&gSolitaire, &this->Rules)
 	{
-		this->pHelpMenu->AddSeparator();
-		this->pHelpMenu->Add("&About " TOS_APP_NAME, this, &SolitaireForm::OnAbout);
+		this->HelpMenu->Add("&About " TOS_APP_NAME, this, &SolitaireForm::OnAbout);
 
 		this->Table.SetPlace(PILE_STOCK, TABLE_GAP, TABLE_GAP, FRAME_EMPTY);
 		this->Table.SetPlace(PILE_WASTE, TABLE_GAP + TABLE_STEP, TABLE_GAP, FRAME_EMPTY);

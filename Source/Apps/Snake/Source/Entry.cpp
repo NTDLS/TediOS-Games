@@ -12,58 +12,27 @@
 #include "Common/Game/Game.h"
 #include "SnakeView.h"
 #include "TOSVersion.H"
+#include "SnakeFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #define SPEED_COUNT		3
 
-static const struct {
-	const char *sMenu;
-	const char *sBest;		//The name in the file of the high scores.
-} gSpeeds[SPEED_COUNT] = {
-	{ "&Slow", "best_slow" },
-	{ "&Normal", "best_normal" },
-	{ "&Fast", "best_fast" }
-};
+static const char * const gBestNames[SPEED_COUNT] = { "best_slow", "best_normal", "best_fast" };	//In the file of the high scores.
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-class SnakeForm : public Form {
+class SnakeForm : public SnakeFormDesign {
 public:
 	SnakeForm(void) : Saved("Snake")
 	{
-		this->SetText("Snake");
 		this->iSpeed = GameMath::Clamp(this->Saved.Get("speed", 1), 0, SPEED_COUNT - 1);
 		this->bWalls = this->Saved.Get("walls", 1) != 0;
-
-		ContextMenu *pGame = this->Bar.Add("&Game");
-		pGame->Add("&New", this, &SnakeForm::OnNew)->SetShortcut(KEY_F2, 0);
-		pGame->Add("&Pause", this, &SnakeForm::OnPause);
-		pGame->AddSeparator();
-		for(int iItem = 0; iItem < SPEED_COUNT; iItem++)
-		{
-			this->pSpeedItems[iItem] = pGame->Add(gSpeeds[iItem].sMenu, this, &SnakeForm::OnSpeed);
-		}
-		pGame->AddSeparator();
-		this->pWallsItem = pGame->Add("&Walls", this, &SnakeForm::OnWalls);
-		pGame->AddSeparator();
-		pGame->Add("E&xit", this, &SnakeForm::OnExit);
-
-		ContextMenu *pHelp = this->Bar.Add("&Help");
-		pHelp->Add("&About " TOS_APP_NAME, this, &SnakeForm::OnAbout);
-
-		this->SetMainMenu(&this->Bar);
-		this->SetStatusBar(&this->Status);
-		this->iLengthPanel = this->Status.AddPanel(112);
-		this->iBestPanel = this->Status.AddPanel(112);
-		this->SetClientSize(SNAKE_VIEW_WIDTH, SNAKE_VIEW_HEIGHT + MAINMENU_HEIGHT + STATUSBAR_HEIGHT);
-		this->SetMinimumSize(SNAKE_VIEW_WIDTH / 2, SNAKE_VIEW_HEIGHT / 2);
-
-		this->View.SetBounds(0, MAINMENU_HEIGHT, SNAKE_VIEW_WIDTH, SNAKE_VIEW_HEIGHT);
-		this->View.SetAnchor(ANCHOR_LEFT | ANCHOR_TOP | ANCHOR_RIGHT | ANCHOR_BOTTOM);
+		this->pSpeedItems[0] = this->SlowItem;
+		this->pSpeedItems[1] = this->NormalItem;
+		this->pSpeedItems[2] = this->FastItem;
 		this->View.ScoreChanged.Add(this, &SnakeForm::OnScore);
 		this->View.GameOver.Add(this, &SnakeForm::OnGameOver);
-		this->Add(&this->View);
 		this->View.Focus();
 		this->OnNew(NULL);
 		this->View.Start();
@@ -76,7 +45,7 @@ private:
 		{
 			this->pSpeedItems[iItem]->SetChecked(iItem == this->iSpeed);
 		}
-		this->pWallsItem->SetChecked(this->bWalls);
+		this->WallsItem->SetChecked(this->bWalls);
 		this->View.NewGame(this->iSpeed, this->bWalls);
 	}
 
@@ -128,28 +97,22 @@ private:
 		snprintf(sText, sizeof(sText), "Score %d", this->View.Score());
 		this->Status.SetText(sText);
 		snprintf(sText, sizeof(sText), "Length %d", this->View.Length());
-		this->Status.SetPanelText(this->iLengthPanel, sText);
-		snprintf(sText, sizeof(sText), "Best %d", GameMath::Max(this->Saved.Get(gSpeeds[this->iSpeed].sBest), this->View.Score()));
-		this->Status.SetPanelText(this->iBestPanel, sText);
+		this->Status.SetPanelText(this->LengthPanel, sText);
+		snprintf(sText, sizeof(sText), "Best %d", GameMath::Max(this->Saved.Get(gBestNames[this->iSpeed]), this->View.Score()));
+		this->Status.SetPanelText(this->BestPanel, sText);
 	}
 
 	void OnGameOver(Component *pSender)
 	{
-		if(this->View.Score() > this->Saved.Get(gSpeeds[this->iSpeed].sBest))
+		if(this->View.Score() > this->Saved.Get(gBestNames[this->iSpeed]))
 		{
-			this->Saved.Set(gSpeeds[this->iSpeed].sBest, this->View.Score());
+			this->Saved.Set(gBestNames[this->iSpeed], this->View.Score());
 			this->Saved.Save();
 			this->Status.SetText("A new high score!");
 		}
 	}
 
-	SnakeView View;
-	MainMenu Bar;
-	StatusBar Status;
 	MenuItem *pSpeedItems[SPEED_COUNT];
-	MenuItem *pWallsItem;
-	int iLengthPanel;
-	int iBestPanel;
 	int iSpeed;
 	bool bWalls;
 	AppSettings Saved;

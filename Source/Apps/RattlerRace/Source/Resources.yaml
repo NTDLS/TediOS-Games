@@ -1,0 +1,6 @@
+icon: [Icons/RattlerRace_16.png, Icons/RattlerRace_32.png]
+files:
+  Apple: Sounds/Apple.wav
+  Door: Sounds/Door.wav
+  Crash: Sounds/Crash.wav
+  Room: Sounds/Room.wav

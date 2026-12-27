@@ -1,0 +1,112 @@
+Text: Rattler Race
+ClientSize: [760, 564]
+MinimumSize: [380, 260]
+Controls:
+  Bar:
+    Type: MainMenu
+    Items:
+      GameMenu:
+        Text: "&Game"
+        Items:
+          NewItem:
+            Text: "&New"
+            Shortcut: F2
+            Click: OnNew
+          PauseItem:
+            Text: "&Pause"
+            Shortcut: F3
+            Click: OnPause
+          Separator1:
+            Type: Separator
+          Room1Item:
+            Text: Start in room &1
+            Click: OnStart
+          Room11Item:
+            Text: Start in room &11
+            Click: OnStart
+          Room21Item:
+            Text: Start in room &21
+            Click: OnStart
+          Separator2:
+            Type: Separator
+          ExitItem:
+            Text: E&xit
+            Click: OnExit
+      SkillMenu:
+        Text: "&Skill"
+        Items:
+          BeginnerItem:
+            Text: "&Beginner"
+            Click: OnSkill
+          IntermediateItem:
+            Text: "&Intermediate"
+            Click: OnSkill
+          AdvancedItem:
+            Text: "&Advanced"
+            Click: OnSkill
+          ExpertItem:
+            Text: "&Expert"
+            Click: OnSkill
+      OptionsMenu:
+        Text: "&Options"
+        Items:
+          NoSnakesItem:
+            Text: "&No other snakes"
+            Click: OnSnakes
+          OneSnakeItem:
+            Text: "&1 snake"
+            Click: OnSnakes
+          TwoSnakesItem:
+            Text: "&2 snakes"
+            Click: OnSnakes
+          ThreeSnakesItem:
+            Text: "&3 snakes"
+            Click: OnSnakes
+          Separator3:
+            Type: Separator
+          NoBallsItem:
+            Text: N&o balls
+            Click: OnBalls
+          OneBallItem:
+            Text: 1 &ball
+            Click: OnBalls
+          TwoBallsItem:
+            Text: 2 b&alls
+            Click: OnBalls
+          ThreeBallsItem:
+            Text: 3 ba&lls
+            Click: OnBalls
+          Separator4:
+            Type: Separator
+          RelativeItem:
+            Text: "&Turn left and right only"
+            Click: OnRelative
+      HelpMenu:
+        Text: "&Help"
+        Items:
+          HelpItem:
+            Text: "&How to play"
+            Shortcut: F1
+            Click: OnHelp
+          Separator5:
+            Type: Separator
+          AboutItem:
+            Text: "&About RattlerRace"
+            Click: OnAbout
+  Status:
+    Type: StatusBar
+    Panels:
+      ApplePanel:
+        Width: 104
+      TimePanel:
+        Width: 104
+      LivesPanel:
+        Width: 88
+      BestPanel:
+        Width: 112
+  View:
+    Type: RattlerView
+    Include: RattlerView.h
+    Location: [0, 22]
+    Size: [760, 520]
+    Anchor: [Left, Top, Right, Bottom]

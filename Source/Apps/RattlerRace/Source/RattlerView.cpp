@@ -9,6 +9,7 @@
 
 #include "Common/STDLib.H"
 #include "Common/sprintf.H"
+#include "Resources.h"
 #include "RattlerView.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -31,10 +32,10 @@ RattlerView::RattlerView(void) : PlayerArt(RGB(70, 165, 70), RGB(30, 95, 45)), C
 {
 	this->bRelative = false;
 	this->fTime = 0.0f;
-	this->AppleSound.Load("RattlerRace", "Apple.wav");
-	this->DoorSound.Load("RattlerRace", "Door.wav");
-	this->CrashSound.Load("RattlerRace", "Crash.wav");
-	this->RoomSound.Load("RattlerRace", "Room.wav");
+	this->AppleSound.LoadMemory(Resources::Apple.Data(), Resources::Apple.Size());
+	this->DoorSound.LoadMemory(Resources::Door.Data(), Resources::Door.Size());
+	this->CrashSound.LoadMemory(Resources::Crash.Data(), Resources::Crash.Size());
+	this->RoomSound.LoadMemory(Resources::Room.Data(), Resources::Room.Size());
 	this->SetResolution(RATTLER_VIEW_WIDTH, RATTLER_VIEW_HEIGHT);
 	this->NewGame(1, 0, 0, 0);
 }

@@ -9,6 +9,7 @@
 
 #include "Common/STDLib.H"
 #include "Common/sprintf.H"
+#include "Resources.h"
 #include "SnakeView.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -31,9 +32,9 @@ static const float gStepTimes[3] = { 0.16f, 0.11f, 0.075f };	//Seconds for a ste
 SnakeView::SnakeView(void) : Art(COLOR_SNAKE, COLOR_SNAKE_DARK)
 {
 	this->fTime = 0.0f;
-	this->AppleSound.Load("Snake", "Apple.wav");
-	this->BonusSound.Load("Snake", "Bonus.wav");
-	this->CrashSound.Load("Snake", "Crash.wav");
+	this->AppleSound.LoadMemory(Resources::Apple.Data(), Resources::Apple.Size());
+	this->BonusSound.LoadMemory(Resources::Bonus.Data(), Resources::Bonus.Size());
+	this->CrashSound.LoadMemory(Resources::Crash.Data(), Resources::Crash.Size());
 	this->SetResolution(SNAKE_VIEW_WIDTH, SNAKE_VIEW_HEIGHT);
 	this->NewGame(1, true);
 }

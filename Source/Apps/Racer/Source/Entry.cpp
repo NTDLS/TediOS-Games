@@ -11,48 +11,23 @@
 #include "Common/STDLib.H"
 #include "RacerView.h"
 #include "TOSVersion.H"
+#include "RacerFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-class RacerForm : public Form {
+class RacerForm : public RacerFormDesign {
 public:
 	RacerForm(void)
 	{
-		this->SetText("TediOS Grand Prix");
-		this->SetMinimumSize(340, 260);
-
-		ContextMenu *pGame = this->Bar.Add("&Game");
-		pGame->Add("&New race", this, &RacerForm::OnNew)->SetShortcut(KEY_F2, 0);
-		this->pPause = pGame->Add("&Pause", this, &RacerForm::OnPause);
-		pGame->Add("Back to the &title", this, &RacerForm::OnTitle);
-		pGame->AddSeparator();
-		pGame->Add("E&xit", this, &RacerForm::OnExit);
-		ContextMenu *pView = this->Bar.Add("&View");
-		pView->Add("Next &camera\tC", this, &RacerForm::OnCamera);
-		this->pMirror = pView->Add("&Mirror\tM", this, &RacerForm::OnMirror);
-		this->pDetails = pView->Add("&Frames per second\tF", this, &RacerForm::OnDetails);
-		pView->AddSeparator();
-		for(int iSize = 0; iSize < VIEW_SIZES; iSize++)
-		{
-			this->pSizes[iSize] = pView->Add(RacerView::SizeText(iSize), this, &RacerForm::OnSize);
-		}
-		ContextMenu *pHelp = this->Bar.Add("&Help");
-		pHelp->Add("&Keys", this, &RacerForm::OnHelp)->SetShortcut(KEY_F1, 0);
-		pHelp->AddSeparator();
-		pHelp->Add("&About " TOS_APP_NAME, this, &RacerForm::OnAbout);
-		pGame->Opening.Add(this, &RacerForm::OnMenu);
-		pView->Opening.Add(this, &RacerForm::OnMenu);
-		this->SetMainMenu(&this->Bar);
-
-		this->Add(&this->View);
-		this->Resize.Add(this, &RacerForm::OnResized);
-		this->SetClientSize(960, 600 + this->ContentRect().iY);
+		this->pSizes[0] = this->Size480Item;
+		this->pSizes[1] = this->Size640Item;
+		this->pSizes[2] = this->Size960Item;
+		this->pSizes[3] = this->Size1280Item;
 		this->View.Start();
 		this->View.Focus();
 	}
 
 private:
-	void OnResized(Component *pSender) { this->View.SetBounds(this->ContentRect().iX, this->ContentRect().iY, this->ContentRect().iWidth, this->ContentRect().iHeight); }
 	void OnNew(Component *pSender) { this->View.StartRace(); }
 	void OnPause(Component *pSender) { this->View.TogglePause(); }
 	void OnTitle(Component *pSender) { this->View.ShowTitle(); }
@@ -67,20 +42,20 @@ private:
 		{
 			if(pSender == this->pSizes[iSize])
 			{
-				this->View.SetSize(iSize);
+				this->View.SetPictureSize(iSize);
 			}
 		}
 	}
 
 	void OnMenu(Component *pSender)
 	{
-		this->pPause->SetEnabled(this->View.IsPlaying());
-		this->pPause->SetChecked(this->View.IsPaused());
-		this->pMirror->SetChecked(this->View.HasMirror());
-		this->pDetails->SetChecked(this->View.HasDetails());
+		this->Pause->SetEnabled(this->View.IsPlaying());
+		this->Pause->SetChecked(this->View.IsPaused());
+		this->Mirror->SetChecked(this->View.HasMirror());
+		this->Details->SetChecked(this->View.HasDetails());
 		for(int iSize = 0; iSize < VIEW_SIZES; iSize++)
 		{
-			this->pSizes[iSize]->SetChecked(iSize == this->View.Size());
+			this->pSizes[iSize]->SetChecked(iSize == this->View.PictureSize());
 		}
 	}
 
@@ -102,11 +77,6 @@ private:
 			"Keys", MB_OK, ICON_INFORMATION);
 	}
 
-	RacerView View;
-	MainMenu Bar;
-	MenuItem *pPause;
-	MenuItem *pMirror;
-	MenuItem *pDetails;
 	MenuItem *pSizes[VIEW_SIZES];
 };
 

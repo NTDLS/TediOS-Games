@@ -12,20 +12,18 @@
 #include "Common/Game/Game.h"
 #include "RattlerView.h"
 #include "TOSVersion.H"
+#include "RattlerFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #define COUNT_CHOICES	4		//0 to 3 balls or snakes.
 #define START_CHOICES	3
 
-static const char *gSkillNames[RATTLER_SKILLS] = { "&Beginner", "&Intermediate", "&Advanced", "&Expert" };
-static const char *gSnakeNames[COUNT_CHOICES] = { "&No other snakes", "&1 snake", "&2 snakes", "&3 snakes" };
-static const char *gBallNames[COUNT_CHOICES] = { "N&o balls", "1 &ball", "2 b&alls", "3 ba&lls" };
 static const int gStartRooms[START_CHOICES] = { 1, 11, 21 };
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-class RattlerForm : public Form {
+class RattlerForm : public RattlerFormDesign {
 public:
 	RattlerForm(void) : Saved("RattlerRace")
 	{
@@ -35,57 +33,22 @@ public:
 		this->iStart = GameMath::Clamp(this->Saved.Get("start", 0), 0, START_CHOICES - 1);
 		this->bRelative = this->Saved.Get("relative", 0) != 0;
 		this->bCounted = false;
-		this->SetText("Rattler Race");
-		this->SetMinimumSize(RATTLER_VIEW_WIDTH / 2, RATTLER_VIEW_HEIGHT / 2);
-		this->SetClientSize(RATTLER_VIEW_WIDTH, MAINMENU_HEIGHT + RATTLER_VIEW_HEIGHT + STATUSBAR_HEIGHT);
-
-		ContextMenu *pGame = this->Bar.Add("&Game");
-		pGame->Add("&New", this, &RattlerForm::OnNew)->SetShortcut(KEY_F2, 0);
-		pGame->Add("&Pause", this, &RattlerForm::OnPause)->SetShortcut(KEY_F3, 0);
-		pGame->AddSeparator();
-		for(int iItem = 0; iItem < START_CHOICES; iItem++)
-		{
-			char sText[24];
-			snprintf(sText, sizeof(sText), "Start in room &%d", gStartRooms[iItem]);
-			this->pStartItems[iItem] = pGame->Add(sText, this, &RattlerForm::OnStart);
-		}
-		pGame->AddSeparator();
-		pGame->Add("E&xit", this, &RattlerForm::OnExit);
-
-		ContextMenu *pSkill = this->Bar.Add("&Skill");
-		for(int iItem = 0; iItem < RATTLER_SKILLS; iItem++)
-		{
-			this->pSkillItems[iItem] = pSkill->Add(gSkillNames[iItem], this, &RattlerForm::OnSkill);
-		}
-
-		ContextMenu *pOptions = this->Bar.Add("&Options");
-		for(int iItem = 0; iItem < COUNT_CHOICES; iItem++)
-		{
-			this->pSnakeItems[iItem] = pOptions->Add(gSnakeNames[iItem], this, &RattlerForm::OnSnakes);
-		}
-		pOptions->AddSeparator();
-		for(int iItem = 0; iItem < COUNT_CHOICES; iItem++)
-		{
-			this->pBallItems[iItem] = pOptions->Add(gBallNames[iItem], this, &RattlerForm::OnBalls);
-		}
-		pOptions->AddSeparator();
-		this->pRelativeItem = pOptions->Add("&Turn left and right only", this, &RattlerForm::OnRelative);
-		ContextMenu *pHelp = this->Bar.Add("&Help");
-		pHelp->Add("&How to play", this, &RattlerForm::OnHelp)->SetShortcut(KEY_F1, 0);
-		pHelp->AddSeparator();
-		pHelp->Add("&About " TOS_APP_NAME, this, &RattlerForm::OnAbout);
-		this->SetMainMenu(&this->Bar);
-
-		this->SetStatusBar(&this->Status);
-		this->iApplePanel = this->Status.AddPanel(104);
-		this->iTimePanel = this->Status.AddPanel(104);
-		this->iLivesPanel = this->Status.AddPanel(88);
-		this->iBestPanel = this->Status.AddPanel(112);
-
-		this->View.SetBounds(0, MAINMENU_HEIGHT, RATTLER_VIEW_WIDTH, RATTLER_VIEW_HEIGHT);
-		this->View.SetAnchor(ANCHOR_LEFT | ANCHOR_TOP | ANCHOR_RIGHT | ANCHOR_BOTTOM);
+		this->pStartItems[0] = this->Room1Item;
+		this->pStartItems[1] = this->Room11Item;
+		this->pStartItems[2] = this->Room21Item;
+		this->pSkillItems[0] = this->BeginnerItem;
+		this->pSkillItems[1] = this->IntermediateItem;
+		this->pSkillItems[2] = this->AdvancedItem;
+		this->pSkillItems[3] = this->ExpertItem;
+		this->pSnakeItems[0] = this->NoSnakesItem;
+		this->pSnakeItems[1] = this->OneSnakeItem;
+		this->pSnakeItems[2] = this->TwoSnakesItem;
+		this->pSnakeItems[3] = this->ThreeSnakesItem;
+		this->pBallItems[0] = this->NoBallsItem;
+		this->pBallItems[1] = this->OneBallItem;
+		this->pBallItems[2] = this->TwoBallsItem;
+		this->pBallItems[3] = this->ThreeBallsItem;
 		this->View.Changed.Add(this, &RattlerForm::OnChanged);
-		this->Add(&this->View);
 		this->View.Focus();
 		this->OnNew(NULL);
 		this->View.Start();
@@ -107,7 +70,7 @@ private:
 			this->pSnakeItems[iItem]->SetChecked(iItem == this->iSnakes);
 			this->pBallItems[iItem]->SetChecked(iItem == this->iBalls);
 		}
-		this->pRelativeItem->SetChecked(this->bRelative);
+		this->RelativeItem->SetChecked(this->bRelative);
 		this->bCounted = false;
 		this->View.SetRelative(this->bRelative);
 		this->View.NewGame(gStartRooms[this->iStart], this->iSkill, this->iSnakes, this->iBalls);
@@ -134,13 +97,13 @@ private:
 			this->Saved.Save();
 		}
 		snprintf(sText, sizeof(sText), pGame->IsOpen() ? "Go out!" : "Apples %d", pGame->ApplesLeft());
-		this->Status.SetPanelText(this->iApplePanel, sText);
+		this->Status.SetPanelText(this->ApplePanel, sText);
 		snprintf(sText, sizeof(sText), pGame->IsLate() ? "Late %d" : "Time %d", pGame->SecondsLeft());
-		this->Status.SetPanelText(this->iTimePanel, sText);
+		this->Status.SetPanelText(this->TimePanel, sText);
 		snprintf(sText, sizeof(sText), "Lives %d", this->View.Lives());
-		this->Status.SetPanelText(this->iLivesPanel, sText);
+		this->Status.SetPanelText(this->LivesPanel, sText);
 		snprintf(sText, sizeof(sText), "Best %d", GameMath::Max(iBest, pGame->Score()));
-		this->Status.SetPanelText(this->iBestPanel, sText);
+		this->Status.SetPanelText(this->BestPanel, sText);
 	}
 
 	//All of these start a new game.
@@ -193,7 +156,7 @@ private:
 	void OnRelative(Component *pSender)
 	{
 		this->bRelative = !this->bRelative;
-		this->pRelativeItem->SetChecked(this->bRelative);
+		this->RelativeItem->SetChecked(this->bRelative);
 		this->View.SetRelative(this->bRelative);
 		this->Saved.Set("relative", this->bRelative);
 		this->Saved.Save();
@@ -226,18 +189,10 @@ private:
 			"only\" in the menu Options, the keys turn the snake as it sees it.", "How to play");
 	}
 
-	RattlerView View;
-	MainMenu Bar;
-	StatusBar Status;
 	MenuItem *pStartItems[START_CHOICES];
 	MenuItem *pSkillItems[RATTLER_SKILLS];
 	MenuItem *pSnakeItems[COUNT_CHOICES];
 	MenuItem *pBallItems[COUNT_CHOICES];
-	MenuItem *pRelativeItem;
-	int iApplePanel;
-	int iTimePanel;
-	int iLivesPanel;
-	int iBestPanel;
 	int iStart;					//The index in gStartRooms.
 	int iSkill;
 	int iSnakes;

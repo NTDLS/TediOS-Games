@@ -31,9 +31,8 @@ public:
 	bool HasMirror(void) { return this->bMirror; }
 	void ToggleDetails(void) { this->bDetails = !this->bDetails; }
 	bool HasDetails(void) { return this->bDetails; }
-	void SetSize(int iSize);					//Of the picture, 0 to VIEW_SIZES - 1.
-	int Size(void) { return this->iSize; }
-	static const char *SizeText(int iSize);
+	void SetPictureSize(int iSize);			//Of the picture, 0 to VIEW_SIZES - 1.
+	int PictureSize(void) { return this->iSize; }
 
 protected:
 	virtual void OnUpdate(float fSeconds);

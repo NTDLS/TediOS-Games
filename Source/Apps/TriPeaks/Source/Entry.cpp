@@ -42,8 +42,7 @@ class TriPeaksForm : public CardForm {
 public:
 	TriPeaksForm(void) : CardForm(&gTriPeaks, &this->Rules)
 	{
-		this->pHelpMenu->AddSeparator();
-		this->pHelpMenu->Add("&About " TOS_APP_NAME, this, &TriPeaksForm::OnAbout);
+		this->HelpMenu->Add("&About " TOS_APP_NAME, this, &TriPeaksForm::OnAbout);
 
 		for(int iCard = 0; iCard < PEAK_CARDS; iCard++)
 		{

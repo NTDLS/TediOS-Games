@@ -1,0 +1,71 @@
+Text: TediOS Grand Prix
+ClientSize: [960, 622]
+MinimumSize: [340, 260]
+Controls:
+  Bar:
+    Type: MainMenu
+    Items:
+      GameMenu:
+        Text: "&Game"
+        Opening: OnMenu
+        Items:
+          NewItem:
+            Text: "&New race"
+            Shortcut: F2
+            Click: OnNew
+          Pause:
+            Text: "&Pause"
+            Click: OnPause
+          TitleItem:
+            Text: Back to the &title
+            Click: OnTitle
+          Separator1:
+            Type: Separator
+          ExitItem:
+            Text: E&xit
+            Click: OnExit
+      ViewMenu:
+        Text: "&View"
+        Opening: OnMenu
+        Items:
+          CameraItem:
+            Text: "Next &camera\tC"
+            Click: OnCamera
+          Mirror:
+            Text: "&Mirror\tM"
+            Click: OnMirror
+          Details:
+            Text: "&Frames per second\tF"
+            Click: OnDetails
+          Separator2:
+            Type: Separator
+          Size480Item:
+            Text: 480 x 300
+            Click: OnSize
+          Size640Item:
+            Text: 640 x 400
+            Click: OnSize
+          Size960Item:
+            Text: 960 x 600
+            Click: OnSize
+          Size1280Item:
+            Text: 1280 x 800
+            Click: OnSize
+      HelpMenu:
+        Text: "&Help"
+        Items:
+          HelpItem:
+            Text: "&Keys"
+            Shortcut: F1
+            Click: OnHelp
+          Separator3:
+            Type: Separator
+          AboutItem:
+            Text: "&About Racer"
+            Click: OnAbout
+  View:
+    Type: RacerView
+    Include: RacerView.h
+    Location: [0, 22]
+    Size: [960, 600]
+    Anchor: [Left, Top, Right, Bottom]

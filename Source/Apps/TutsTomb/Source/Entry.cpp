@@ -47,8 +47,7 @@ class TutsTombForm : public CardForm {
 public:
 	TutsTombForm(void) : CardForm(&gTutsTomb, &this->Rules)
 	{
-		this->pHelpMenu->AddSeparator();
-		this->pHelpMenu->Add("&About " TOS_APP_NAME, this, &TutsTombForm::OnAbout);
+		this->HelpMenu->Add("&About " TOS_APP_NAME, this, &TutsTombForm::OnAbout);
 
 		for(int iCard = 0; iCard < PYRAMID_CARDS; iCard++)
 		{
