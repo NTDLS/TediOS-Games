@@ -11,7 +11,7 @@
   "configurations": [
     {
       "name": "Debug",
-      "output": "Bin/Debug/Demo3D.bxe",
+      "output": "../../../Obj/Debug/FileSystem/Apps/Demo3D/Demo3D.bxe",
       "optimize": "none",
       "debug": true
     },

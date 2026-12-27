@@ -11,7 +11,7 @@
   "configurations": [
     {
       "name": "Debug",
-      "output": "Bin/Debug/ModelView.bxe",
+      "output": "../../../Obj/Debug/FileSystem/Apps/ModelView/ModelView.bxe",
       "optimize": "none",
       "debug": true
     },

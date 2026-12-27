@@ -11,7 +11,7 @@
   "configurations": [
     {
       "name": "Debug",
-      "output": "Bin/Debug/Solitaire.bxe",
+      "output": "../../../Obj/Debug/FileSystem/Apps/Solitaire/Solitaire.bxe",
       "optimize": "none",
       "debug": true
     },

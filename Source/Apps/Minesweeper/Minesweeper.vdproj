@@ -11,7 +11,7 @@
   "configurations": [
     {
       "name": "Debug",
-      "output": "Bin/Debug/Minesweeper.bxe",
+      "output": "../../../Obj/Debug/FileSystem/Apps/Minesweeper/Minesweeper.bxe",
       "optimize": "none",
       "debug": true
     },

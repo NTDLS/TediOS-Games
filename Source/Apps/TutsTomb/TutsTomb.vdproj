@@ -11,7 +11,7 @@
   "configurations": [
     {
       "name": "Debug",
-      "output": "Bin/Debug/TutsTomb.bxe",
+      "output": "../../../Obj/Debug/FileSystem/Apps/TutsTomb/TutsTomb.bxe",
       "optimize": "none",
       "debug": true
     },
