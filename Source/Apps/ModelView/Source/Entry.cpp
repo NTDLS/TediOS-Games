@@ -16,6 +16,7 @@
 #include "Common/Game3D/Game3D.h"
 #include "ModelBox.h"
 #include "TOSVersion.H"
+#include "ModelViewFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -23,20 +24,12 @@
 #define READ_AT_ONCE		16		//Files of a directory.
 #define ZOOM_STEP			1.15f
 
-static const struct {
-	const char *sName;
-	uint uColor;
-} gColors[] = {
-	{ "&Blue", RGB(120, 165, 215) },
-	{ "&Clay", RGB(205, 120, 85) },
-	{ "&Gold", RGB(225, 180, 70) },
-	{ "&White", RGB(235, 235, 230) }
-};
+static const uint gColors[] = { RGB(120, 165, 215), RGB(205, 120, 85), RGB(225, 180, 70), RGB(235, 235, 230) };	//In the order of the menu.
 #define COLOR_COUNT			((int)(sizeof(gColors) / sizeof(gColors[0])))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-class ModelViewForm : public Form {
+class ModelViewForm : public ModelViewFormDesign {
 public:
 	ModelViewForm(void)
 	{
@@ -44,52 +37,12 @@ public:
 		this->iModels = 0;
 		this->iModel = 0;
 		this->iColor = 0;
-		this->SetText("ModelView");
-		this->SetClientSize(640, 480 + MAINMENU_HEIGHT + STATUSBAR_HEIGHT);
-		this->SetMinimumSize(320, 240);
-
-		ContextMenu *pFile = this->Bar.Add("&File");
-		pFile->Add("&Open...", this, &ModelViewForm::OnOpen)->SetShortcut(KEY_O, KEYMOD_CTRL);
-		pFile->AddSeparator();
-		pFile->Add("&Previous model", this, &ModelViewForm::OnPrevious)->SetShortcut(KEY_ARROWLEFT, 0);
-		pFile->Add("&Next model", this, &ModelViewForm::OnNext)->SetShortcut(KEY_ARROWRIGHT, 0);
-		pFile->AddSeparator();
-		pFile->Add("E&xit", this, &ModelViewForm::OnExit);
-
-		ContextMenu *pView = this->Bar.Add("&View");
-		this->pTurnItem = pView->Add("&Turn by itself", this, &ModelViewForm::OnTurn);
-		this->pTurnItem->SetShortcut(KEY_SPACE, 0);
-		this->pPictureItem = pView->Add("&Picture on it", this, &ModelViewForm::OnPicture);
-		this->pPictureItem->SetShortcut(KEY_P, 0);
-		pView->AddSeparator();
-		pView->Add("Zoom &in", this, &ModelViewForm::OnZoomIn)->SetShortcut(KEY_ARROWUP, 0);
-		pView->Add("Zoom &out", this, &ModelViewForm::OnZoomOut)->SetShortcut(KEY_ARROWDOWN, 0);
-		pView->Add("From the &front", this, &ModelViewForm::OnFront)->SetShortcut(KEY_HOME, 0);
-		pView->AddSeparator();
-		for(int iItem = 0; iItem < COLOR_COUNT; iItem++)
-		{
-			this->pColorItems[iItem] = pView->Add(gColors[iItem].sName, this, &ModelViewForm::OnColor);
-		}
-		pView->Opening.Add(this, &ModelViewForm::OnViewOpening);
-
-		ContextMenu *pHelp = this->Bar.Add("&Help");
-		pHelp->Add("&About " TOS_APP_NAME, this, &ModelViewForm::OnAbout);
-
-		this->SetMainMenu(&this->Bar);
-		this->SetStatusBar(&this->Status);
-		this->iPlacePanel = this->Status.AddPanel(72);
-		this->iTrianglesPanel = this->Status.AddPanel(136);
-		this->iFramesPanel = this->Status.AddPanel(72);
-
-		const Rect rContent = this->ContentRect();
-		this->View.SetBounds(rContent.iX, rContent.iY, rContent.iWidth, rContent.iHeight);
-		this->View.SetAnchor(ANCHOR_LEFT | ANCHOR_TOP | ANCHOR_RIGHT | ANCHOR_BOTTOM);
-		this->Add(&this->View);
+		this->pColorItems[0] = this->BlueItem;
+		this->pColorItems[1] = this->ClayItem;
+		this->pColorItems[2] = this->GoldItem;
+		this->pColorItems[3] = this->WhiteItem;
 		this->View.Focus();
 		this->View.Start();
-
-		this->Second.Tick.Add(this, &ModelViewForm::OnSecond);
-		this->Second.Start();
 	}
 
 	//Displays this file, or the first one of those that come with it.
@@ -194,9 +147,9 @@ private:
 		snprintf(sText, sizeof(sText), "%s - ModelView", this->sModels[this->iModel]);
 		this->SetText(sText);
 		snprintf(sText, sizeof(sText), "%d of %d", this->iModel + 1, this->iModels);
-		this->Status.SetPanelText(this->iPlacePanel, sText);
+		this->Status.SetPanelText(this->PlacePanel, sText);
 		snprintf(sText, sizeof(sText), "%d triangles", this->View.Shape()->TriangleCount());
-		this->Status.SetPanelText(this->iTrianglesPanel, sText);
+		this->Status.SetPanelText(this->TrianglesPanel, sText);
 	}
 
 	//iStep is 1 or -1. The first one comes after the last.
@@ -248,7 +201,7 @@ private:
 			if(pSender == this->pColorItems[iItem])
 			{
 				this->iColor = iItem;
-				this->View.SetColor(gColors[iItem].uColor);
+				this->View.SetColor(gColors[iItem]);
 				this->View.bPicture = false; //Else the color would not be seen.
 			}
 		}
@@ -256,9 +209,9 @@ private:
 
 	void OnViewOpening(Component *pSender)
 	{
-		this->pTurnItem->SetChecked(this->View.bTurning);
-		this->pPictureItem->SetChecked(this->View.bPicture && this->View.HasPicture());
-		this->pPictureItem->SetEnabled(this->View.HasPicture());
+		this->TurnItem->SetChecked(this->View.bTurning);
+		this->PictureItem->SetChecked(this->View.bPicture && this->View.HasPicture());
+		this->PictureItem->SetEnabled(this->View.HasPicture());
 		for(int iItem = 0; iItem < COLOR_COUNT; iItem++)
 		{
 			this->pColorItems[iItem]->SetChecked(iItem == this->iColor);
@@ -269,19 +222,10 @@ private:
 	{
 		char sText[16];
 		snprintf(sText, sizeof(sText), "%d fps", this->View.FramesPerSecond());
-		this->Status.SetPanelText(this->iFramesPanel, sText);
+		this->Status.SetPanelText(this->FramesPanel, sText);
 	}
 
-	ModelBox View;
-	MainMenu Bar;
-	StatusBar Status;
-	Timer Second;
-	MenuItem *pTurnItem;
-	MenuItem *pPictureItem;
 	MenuItem *pColorItems[COLOR_COUNT];
-	int iPlacePanel;
-	int iTrianglesPanel;
-	int iFramesPanel;
 	int iColor;
 
 	char sDirectory[APPLICATION_MAX_PATH];		//Of the models, with a backslash at the end.

@@ -1,0 +1,50 @@
+Text: Maze
+ClientSize: [640, 444]
+MinimumSize: [320, 200]
+Controls:
+  Bar:
+    Type: MainMenu
+    Items:
+      GameMenu:
+        Text: "&Game"
+        Opening: OnOpening
+        Items:
+          NewItem:
+            Text: "&New"
+            Shortcut: F2
+            Click: OnNew
+          AgainItem:
+            Text: "&Same maze again"
+            Shortcut: F3
+            Click: OnAgain
+          Separator1:
+            Type: Separator
+          MapItem:
+            Text: "&Map"
+            Click: OnMap
+          Separator2:
+            Type: Separator
+          ExitItem:
+            Text: E&xit
+            Click: OnExit
+      HelpMenu:
+        Text: "&Help"
+        Items:
+          AboutItem:
+            Text: "&About Maze"
+            Click: OnAbout
+  Status:
+    Type: StatusBar
+    Panels:
+      FramesPanel:
+        Width: 72
+  View:
+    Type: MazeView
+    Include: MazeView.h
+    Location: [0, 22]
+    Size: [640, 400]
+    Anchor: [Left, Top, Right, Bottom]
+  Second:
+    Type: Timer
+    Enabled: true
+    Tick: OnSecond

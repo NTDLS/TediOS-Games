@@ -9,6 +9,7 @@
 
 #include "Common/STDLib.H"
 #include "Common/sprintf.H"
+#include "Resources.h"
 #include "MinesView.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -42,9 +43,9 @@ static const byte gDigitLines[11] = { 0x77, 0x24, 0x5D, 0x6D, 0x2E, 0x6B, 0x7B, 
 
 MinesView::MinesView(void)
 {
-	this->OpenSound.Load("Minesweeper", "Open.wav");
-	this->WonSound.Load("Minesweeper", "Won.wav");
-	this->LostSound.Load("Minesweeper", "Explosion.wav");
+	this->OpenSound.LoadMemory(Resources::Open.Data(), Resources::Open.Size());
+	this->WonSound.LoadMemory(Resources::Won.Data(), Resources::Won.Size());
+	this->LostSound.LoadMemory(Resources::Explosion.Data(), Resources::Explosion.Size());
 	this->SetTabStop(true);
 	this->SetBackColor(COLOR_CELL);
 	this->Clock.SetInterval(200);

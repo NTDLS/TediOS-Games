@@ -1,0 +1,5 @@
+icon: [Icons/Minesweeper_16.png, Icons/Minesweeper_32.png]
+files:
+  Open: Sounds/Open.wav
+  Won: Sounds/Won.wav
+  Explosion: Sounds/Explosion.wav

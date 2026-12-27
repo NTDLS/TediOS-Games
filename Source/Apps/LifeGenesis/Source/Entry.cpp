@@ -12,77 +12,36 @@
 #include "Common/Game/Game.h"
 #include "LifeView.h"
 #include "TOSVersion.H"
+#include "LifeFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #define MAX_PATTERNS	12
 #define SPEED_COUNT		3
 
-static const char *gLevelNames[LIFE_LEVELS] = { "&Easy", "H&ard", "&Very hard" };
-static const char *gSpeedNames[SPEED_COUNT] = { "S&low", "&Normal", "&Fast" };
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-class LifeForm : public Form {
+class LifeForm : public LifeFormDesign {
 public:
 	LifeForm(void) : Saved("LifeGenesis")
 	{
 		this->bCounted = false;
-		this->SetText("Life Genesis");
-		this->SetMinimumSize(LIFE_VIEW_WIDTH / 2, LIFE_VIEW_HEIGHT / 2);
-		this->SetClientSize(LIFE_VIEW_WIDTH, MAINMENU_HEIGHT + LIFE_VIEW_HEIGHT + STATUSBAR_HEIGHT);
-
-		ContextMenu *pGame = this->Bar.Add("&Game");
-		pGame->Add("&New", this, &LifeForm::OnNew)->SetShortcut(KEY_F2, 0);
-		pGame->Add("&Hint", this, &LifeForm::OnHint)->SetShortcut(KEY_H, 0);
-		pGame->AddSeparator();
-		for(int iItem = 0; iItem < LIFE_LEVELS; iItem++)
-		{
-			this->pLevelItems[iItem] = pGame->Add(gLevelNames[iItem], this, &LifeForm::OnLevel);
-		}
-		pGame->AddSeparator();
-		pGame->Add("&Statistics...", this, &LifeForm::OnStatistics);
-		pGame->AddSeparator();
-		pGame->Add("E&xit", this, &LifeForm::OnExit);
-		pGame->Opening.Add(this, &LifeForm::OnMenuOpening);
-
-		ContextMenu *pLife = this->Bar.Add("&Life");
-		this->pRunItem = pLife->Add("&Go", this, &LifeForm::OnRun);
-		this->pRunItem->SetShortcut(KEY_SPACE, 0);
-		pLife->Add("&One generation", this, &LifeForm::OnStep)->SetShortcut(KEY_F3, 0);
-		pLife->AddSeparator();
-		pLife->Add("&Clear", this, &LifeForm::OnClear);
-		pLife->Add("&Random cells", this, &LifeForm::OnRandom)->SetShortcut(KEY_R, 0);
-		pLife->AddSeparator();
-		for(int iItem = 0; iItem < SPEED_COUNT; iItem++)
-		{
-			this->pSpeedItems[iItem] = pLife->Add(gSpeedNames[iItem], this, &LifeForm::OnSpeed);
-		}
-		pLife->Opening.Add(this, &LifeForm::OnMenuOpening);
-
-		ContextMenu *pPatterns = this->Bar.Add("&Patterns");
+		this->pLevelItems[0] = this->EasyItem;
+		this->pLevelItems[1] = this->HardItem;
+		this->pLevelItems[2] = this->VeryHardItem;
+		this->pSpeedItems[0] = this->SlowItem;
+		this->pSpeedItems[1] = this->NormalItem;
+		this->pSpeedItems[2] = this->FastItem;
 		this->iPatterns = GameMath::Min(LifeView::PatternCount(), MAX_PATTERNS);
 		for(int iItem = 0; iItem < this->iPatterns; iItem++)
 		{
-			this->pPatternItems[iItem] = pPatterns->Add(LifeView::PatternName(iItem), this, &LifeForm::OnPattern);
+			this->pPatternItems[iItem] = this->PatternsMenu->Add(LifeView::PatternName(iItem), this, &LifeForm::OnPattern);
 		}
-		ContextMenu *pHelp = this->Bar.Add("&Help");
-		pHelp->Add("&How to play", this, &LifeForm::OnHelp)->SetShortcut(KEY_F1, 0);
-		pHelp->AddSeparator();
-		pHelp->Add("&About " TOS_APP_NAME, this, &LifeForm::OnAbout);
-		this->SetMainMenu(&this->Bar);
-
-		this->SetStatusBar(&this->Status);
-		this->iBluePanel = this->Status.AddPanel(88);
-		this->iRedPanel = this->Status.AddPanel(88);
-		this->iGenerationPanel = this->Status.AddPanel(144);
 
 		this->iSpeed = GameMath::Clamp(this->Saved.Get("speed", 1), 0, SPEED_COUNT - 1);
 		this->View.SetSpeed(this->iSpeed);
-		this->View.SetBounds(0, MAINMENU_HEIGHT, LIFE_VIEW_WIDTH, LIFE_VIEW_HEIGHT);
-		this->View.SetAnchor(ANCHOR_LEFT | ANCHOR_TOP | ANCHOR_RIGHT | ANCHOR_BOTTOM);
 		this->View.Changed.Add(this, &LifeForm::OnChanged);
-		this->Add(&this->View);
 		this->View.Focus();
 		this->View.NewGame(GameMath::Clamp(this->Saved.Get("level", 0), 0, LIFE_LEVELS - 1));
 		this->View.Start();
@@ -100,11 +59,11 @@ private:
 		const uint uState = this->View.State();
 		char sText[40];
 		snprintf(sText, sizeof(sText), "Blue %d", this->View.Blue());
-		this->Status.SetPanelText(this->iBluePanel, sText);
+		this->Status.SetPanelText(this->BluePanel, sText);
 		snprintf(sText, sizeof(sText), "Red %d", this->View.Red());
-		this->Status.SetPanelText(this->iRedPanel, sText);
+		this->Status.SetPanelText(this->RedPanel, sText);
 		snprintf(sText, sizeof(sText), "Generation %d", this->View.Generation());
-		this->Status.SetPanelText(this->iGenerationPanel, sText);
+		this->Status.SetPanelText(this->GenerationPanel, sText);
 
 		const char *sHelp = "";
 		switch(uState)
@@ -272,17 +231,10 @@ private:
 			"stop it with Space. F2 goes back to the game.", "How to play");
 	}
 
-	LifeView View;
-	MainMenu Bar;
-	StatusBar Status;
 	MenuItem *pLevelItems[LIFE_LEVELS];
 	MenuItem *pSpeedItems[SPEED_COUNT];
 	MenuItem *pPatternItems[MAX_PATTERNS];
-	MenuItem *pRunItem;
 	int iPatterns;
-	int iBluePanel;
-	int iRedPanel;
-	int iGenerationPanel;
 	int iSpeed;
 	bool bCounted;				//This game is in the statistics.
 	AppSettings Saved;

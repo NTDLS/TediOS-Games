@@ -1,0 +1,101 @@
+Text: Life Genesis
+ClientSize: [768, 524]
+MinimumSize: [384, 240]
+Controls:
+  Bar:
+    Type: MainMenu
+    Items:
+      GameMenu:
+        Text: "&Game"
+        Opening: OnMenuOpening
+        Items:
+          NewItem:
+            Text: "&New"
+            Shortcut: F2
+            Click: OnNew
+          HintItem:
+            Text: "&Hint"
+            Shortcut: H
+            Click: OnHint
+          Separator1:
+            Type: Separator
+          EasyItem:
+            Text: "&Easy"
+            Click: OnLevel
+          HardItem:
+            Text: H&ard
+            Click: OnLevel
+          VeryHardItem:
+            Text: "&Very hard"
+            Click: OnLevel
+          Separator2:
+            Type: Separator
+          StatisticsItem:
+            Text: "&Statistics..."
+            Click: OnStatistics
+          Separator3:
+            Type: Separator
+          ExitItem:
+            Text: E&xit
+            Click: OnExit
+      LifeMenu:
+        Text: "&Life"
+        Opening: OnMenuOpening
+        Items:
+          RunItem:
+            Text: "&Go"
+            Shortcut: Space
+            Click: OnRun
+          StepItem:
+            Text: "&One generation"
+            Shortcut: F3
+            Click: OnStep
+          Separator4:
+            Type: Separator
+          ClearItem:
+            Text: "&Clear"
+            Click: OnClear
+          RandomItem:
+            Text: "&Random cells"
+            Shortcut: R
+            Click: OnRandom
+          Separator5:
+            Type: Separator
+          SlowItem:
+            Text: S&low
+            Click: OnSpeed
+          NormalItem:
+            Text: "&Normal"
+            Click: OnSpeed
+          FastItem:
+            Text: "&Fast"
+            Click: OnSpeed
+      PatternsMenu:
+        Text: "&Patterns"
+      HelpMenu:
+        Text: "&Help"
+        Items:
+          HelpItem:
+            Text: "&How to play"
+            Shortcut: F1
+            Click: OnHelp
+          Separator6:
+            Type: Separator
+          AboutItem:
+            Text: "&About LifeGenesis"
+            Click: OnAbout
+  Status:
+    Type: StatusBar
+    Panels:
+      BluePanel:
+        Width: 88
+      RedPanel:
+        Width: 88
+      GenerationPanel:
+        Width: 144
+  View:
+    Type: LifeView
+    Include: LifeView.h
+    Location: [0, 22]
+    Size: [768, 480]
+    Anchor: [Left, Top, Right, Bottom]

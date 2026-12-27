@@ -34,7 +34,7 @@
 
 class MazeRenderer {
 public:
-	bool Load(void);					//The pictures of AppData\Maze. False: ErrorText() says why.
+	bool Load(void);					//The pictures. False: ErrorText() says why.
 	const char *ErrorText(void) const { return this->sError; }
 
 	//Draws into pPixels, MAZE_VIEW_WIDTH * MAZE_VIEW_HEIGHT. iLookUp is in lines, fTime in seconds. bFlash: a shot lights the room.

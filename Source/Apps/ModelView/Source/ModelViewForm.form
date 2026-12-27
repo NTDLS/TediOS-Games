@@ -1,0 +1,94 @@
+Text: ModelView
+ClientSize: [640, 524]
+MinimumSize: [320, 240]
+Controls:
+  Bar:
+    Type: MainMenu
+    Items:
+      FileMenu:
+        Text: "&File"
+        Items:
+          OpenItem:
+            Text: "&Open..."
+            Shortcut: Ctrl+O
+            Click: OnOpen
+          Separator1:
+            Type: Separator
+          PreviousItem:
+            Text: "&Previous model"
+            Shortcut: Left
+            Click: OnPrevious
+          NextItem:
+            Text: "&Next model"
+            Shortcut: Right
+            Click: OnNext
+          Separator2:
+            Type: Separator
+          ExitItem:
+            Text: E&xit
+            Click: OnExit
+      ViewMenu:
+        Text: "&View"
+        Opening: OnViewOpening
+        Items:
+          TurnItem:
+            Text: "&Turn by itself"
+            Shortcut: Space
+            Click: OnTurn
+          PictureItem:
+            Text: "&Picture on it"
+            Shortcut: P
+            Click: OnPicture
+          Separator3:
+            Type: Separator
+          ZoomInItem:
+            Text: Zoom &in
+            Shortcut: Up
+            Click: OnZoomIn
+          ZoomOutItem:
+            Text: Zoom &out
+            Shortcut: Down
+            Click: OnZoomOut
+          FrontItem:
+            Text: From the &front
+            Shortcut: Home
+            Click: OnFront
+          Separator4:
+            Type: Separator
+          BlueItem:
+            Text: "&Blue"
+            Click: OnColor
+          ClayItem:
+            Text: "&Clay"
+            Click: OnColor
+          GoldItem:
+            Text: "&Gold"
+            Click: OnColor
+          WhiteItem:
+            Text: "&White"
+            Click: OnColor
+      HelpMenu:
+        Text: "&Help"
+        Items:
+          AboutItem:
+            Text: "&About ModelView"
+            Click: OnAbout
+  Status:
+    Type: StatusBar
+    Panels:
+      PlacePanel:
+        Width: 72
+      TrianglesPanel:
+        Width: 136
+      FramesPanel:
+        Width: 72
+  View:
+    Type: ModelBox
+    Include: ModelBox.h
+    Location: [0, 22]
+    Size: [640, 480]
+    Anchor: [Left, Top, Right, Bottom]
+  Second:
+    Type: Timer
+    Enabled: true
+    Tick: OnSecond

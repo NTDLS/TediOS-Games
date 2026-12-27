@@ -8,6 +8,7 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #include "Common/STDLib.H"
+#include "Resources.h"
 #include "MazeRenderer.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -24,16 +25,13 @@
 
 bool MazeRenderer::Load(void)
 {
-	char sPath[APPLICATION_MAX_PATH];
 	Image Walls;
-	AppSettings::GetPath("Maze", "Walls.png", sPath);
-	if(!Walls.Load(sPath))
+	if(!Walls.LoadMemory(Resources::Walls.Data(), Resources::Walls.Size()))
 	{
 		this->sError = Walls.ErrorText();
 		return false;
 	}
-	AppSettings::GetPath("Maze", "Sprites.png", sPath);
-	if(!this->SpritePictures.Load(sPath, TILE_SIZE, TILE_SIZE))
+	if(!this->SpritePictures.LoadMemory(Resources::Sprites.Data(), Resources::Sprites.Size(), TILE_SIZE, TILE_SIZE))
 	{
 		this->sError = this->SpritePictures.ErrorText();
 		return false;

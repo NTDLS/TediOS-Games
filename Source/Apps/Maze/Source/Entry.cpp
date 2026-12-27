@@ -16,6 +16,7 @@
 #include "Common/Game/Game.h"
 #include "MazeView.h"
 #include "TOSVersion.H"
+#include "MazeFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -23,38 +24,13 @@
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-class MazeForm : public Form {
+class MazeForm : public MazeFormDesign {
 public:
 	MazeForm(void) : Saved("Maze")
 	{
-		this->SetText("Maze");
-
-		ContextMenu *pGame = this->Bar.Add("&Game");
-		pGame->Add("&New", this, &MazeForm::OnNew)->SetShortcut(KEY_F2, 0);
-		pGame->Add("&Same maze again", this, &MazeForm::OnAgain)->SetShortcut(KEY_F3, 0);
-		pGame->AddSeparator();
-		this->pMapItem = pGame->Add("&Map", this, &MazeForm::OnMap);
-		pGame->AddSeparator();
-		pGame->Add("E&xit", this, &MazeForm::OnExit);
-		pGame->Opening.Add(this, &MazeForm::OnOpening);
-
-		ContextMenu *pHelp = this->Bar.Add("&Help");
-		pHelp->Add("&About " TOS_APP_NAME, this, &MazeForm::OnAbout);
-
-		this->SetMainMenu(&this->Bar);
-		this->SetStatusBar(&this->Status);
-		this->iFramesPanel = this->Status.AddPanel(72);
-		this->SetClientSize(MAZE_VIEW_WIDTH, MAZE_VIEW_HEIGHT + MAINMENU_HEIGHT + STATUSBAR_HEIGHT);
-		this->SetMinimumSize(MAZE_VIEW_WIDTH / 2, MAZE_VIEW_HEIGHT / 2);
-		this->View.SetBounds(0, MAINMENU_HEIGHT, MAZE_VIEW_WIDTH, MAZE_VIEW_HEIGHT);
-		this->View.SetAnchor(ANCHOR_LEFT | ANCHOR_TOP | ANCHOR_RIGHT | ANCHOR_BOTTOM);
 		this->View.GameOver.Add(this, &MazeForm::OnProgress);
 		this->View.LevelDone.Add(this, &MazeForm::OnProgress);
-		this->Add(&this->View);
 		this->View.Focus();
-
-		this->Second.Tick.Add(this, &MazeForm::OnSecond);
-		this->Second.Start();
 	}
 
 	//Displays the first maze. False if the pictures are missing.
@@ -63,7 +39,7 @@ public:
 		if(!this->View.Load())
 		{
 			char sText[160];
-			snprintf(sText, sizeof(sText), "The pictures in AppData\\Maze:\n%s", this->View.ErrorText());
+			snprintf(sText, sizeof(sText), "The pictures of the maze:\n%s", this->View.ErrorText());
 			MessageBox::Show(NULL, sText, "Maze", MB_OK, ICON_ERROR);
 			return false;
 		}
@@ -107,13 +83,13 @@ private:
 	{
 		char sText[16];
 		snprintf(sText, sizeof(sText), "%d fps", this->View.FramesPerSecond());
-		this->Status.SetPanelText(this->iFramesPanel, sText);
+		this->Status.SetPanelText(this->FramesPanel, sText);
 	}
 
 	void OnNew(Component *pSender) { this->StartGame(this->AnyNumber()); }
 	void OnAgain(Component *pSender) { this->StartGame(this->iNumber); }
 	void OnMap(Component *pSender) { this->View.ToggleMap(); }
-	void OnOpening(Component *pSender) { this->pMapItem->SetChecked(this->View.IsMapShown()); }
+	void OnOpening(Component *pSender) { this->MapItem->SetChecked(this->View.IsMapShown()); }
 	void OnExit(Component *pSender) { this->Close(); }
 
 	void OnAbout(Component *pSender)
@@ -128,12 +104,6 @@ private:
 	}
 
 
-	MazeView View;
-	MainMenu Bar;
-	StatusBar Status;
-	Timer Second;
-	MenuItem *pMapItem;
-	int iFramesPanel;
 	int iNumber;			//Of this maze.
 	AppSettings Saved;
 	Random Dice;

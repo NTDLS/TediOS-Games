@@ -39,8 +39,7 @@ class FreeCellForm : public CardForm {
 public:
 	FreeCellForm(void) : CardForm(&gFreeCell, &this->Rules)
 	{
-		this->pHelpMenu->AddSeparator();
-		this->pHelpMenu->Add("&About " TOS_APP_NAME, this, &FreeCellForm::OnAbout);
+		this->HelpMenu->Add("&About " TOS_APP_NAME, this, &FreeCellForm::OnAbout);
 
 		for(int iPile = 0; iPile < 4; iPile++)
 		{

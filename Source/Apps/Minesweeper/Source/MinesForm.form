@@ -1,0 +1,50 @@
+Text: Minesweeper
+BorderStyle: Fixed
+CanMaximize: false
+Controls:
+  Bar:
+    Type: MainMenu
+    Items:
+      GameMenu:
+        Text: "&Game"
+        Items:
+          NewItem:
+            Text: "&New"
+            Shortcut: F2
+            Click: OnNew
+          Separator1:
+            Type: Separator
+          BeginnerItem:
+            Text: "&Beginner"
+            Click: OnLevel
+          IntermediateItem:
+            Text: "&Intermediate"
+            Click: OnLevel
+          ExpertItem:
+            Text: "&Expert"
+            Click: OnLevel
+          Separator2:
+            Type: Separator
+          BestTimesItem:
+            Text: Best &times...
+            Click: OnBestTimes
+          Separator3:
+            Type: Separator
+          ExitItem:
+            Text: E&xit
+            Click: OnExit
+      HelpMenu:
+        Text: "&Help"
+        Items:
+          HelpItem:
+            Text: "&How to play"
+            Shortcut: F1
+            Click: OnHelp
+          Separator4:
+            Type: Separator
+          AboutItem:
+            Text: "&About Minesweeper"
+            Click: OnAbout
+  View:
+    Type: MinesView
+    Include: MinesView.h

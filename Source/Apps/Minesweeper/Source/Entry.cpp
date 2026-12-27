@@ -15,56 +15,38 @@
 #include "Common/Game/Game.h"
 #include "MinesView.h"
 #include "TOSVersion.H"
+#include "MinesFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #define LEVEL_COUNT		3
 
 static const struct {
-	const char *sMenu;
 	const char *sName;
 	const char *sBest;		//The name in the file of the best times.
 	int iWidth;
 	int iHeight;
 	int iMines;
 } gLevels[LEVEL_COUNT] = {
-	{ "&Beginner", "Beginner", "best_beginner", 9, 9, 10 },
-	{ "&Intermediate", "Intermediate", "best_intermediate", 16, 16, 40 },
-	{ "&Expert", "Expert", "best_expert", 30, 16, 99 }
+	{ "Beginner", "best_beginner", 9, 9, 10 },
+	{ "Intermediate", "best_intermediate", 16, 16, 40 },
+	{ "Expert", "best_expert", 30, 16, 99 }
 };
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-class MinesForm : public Form {
+class MinesForm : public MinesFormDesign {
 public:
 	//uSeed is 0 for other mines every time.
 	MinesForm(uint uSeed) : Saved("Minesweeper")
 	{
 		this->uSeed = uSeed;
-		this->SetText("Minesweeper");
-		this->SetBorderStyle(FORMBORDER_FIXED);
-		this->SetCanMaximize(false);
-
-		ContextMenu *pGame = this->Bar.Add("&Game");
-		pGame->Add("&New", this, &MinesForm::OnNew)->SetShortcut(KEY_F2, 0);
-		pGame->AddSeparator();
-		for(int iLevel = 0; iLevel < LEVEL_COUNT; iLevel++)
-		{
-			this->pLevelItems[iLevel] = pGame->Add(gLevels[iLevel].sMenu, this, &MinesForm::OnLevel);
-		}
-		pGame->AddSeparator();
-		pGame->Add("Best &times...", this, &MinesForm::OnBestTimes);
-		pGame->AddSeparator();
-		pGame->Add("E&xit", this, &MinesForm::OnExit);
-		ContextMenu *pHelp = this->Bar.Add("&Help");
-		pHelp->Add("&How to play", this, &MinesForm::OnHelp)->SetShortcut(KEY_F1, 0);
-		pHelp->AddSeparator();
-		pHelp->Add("&About " TOS_APP_NAME, this, &MinesForm::OnAbout);
-		this->SetMainMenu(&this->Bar);
+		this->pLevelItems[0] = this->BeginnerItem;
+		this->pLevelItems[1] = this->IntermediateItem;
+		this->pLevelItems[2] = this->ExpertItem;
 
 		this->View.NewGame.Add(this, &MinesForm::OnNew);
 		this->View.GameOver.Add(this, &MinesForm::OnGameOver);
-		this->Add(&this->View);
 		this->View.Focus();
 		this->SetLevel(GameMath::Clamp(this->Saved.Get("level", 0), 0, LEVEL_COUNT - 1));
 	}
@@ -166,8 +148,6 @@ private:
 
 	void OnExit(Component *pSender) { this->Close(); }
 
-	MinesView View;
-	MainMenu Bar;
 	MenuItem *pLevelItems[LEVEL_COUNT];
 	int iLevel;				//In gLevels.
 	AppSettings Saved;
