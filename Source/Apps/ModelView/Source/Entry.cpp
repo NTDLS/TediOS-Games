@@ -165,7 +165,7 @@ private:
 	void OnOpen(Component *pSender)
 	{
 		OpenFileDialog Dialog;
-		Dialog.SetExtension(".OBJ");
+		Dialog.SetExtensions(".obj;*");
 		Dialog.SetDirectory(this->sDirectory);
 		if(Dialog.ShowDialog(this) == DIALOG_OK)
 		{
