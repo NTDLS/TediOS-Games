@@ -1,0 +1,88 @@
+Text: Turnip Patrol
+ClientSize: [588, 576]
+MinimumSize: [320, 300]
+Controls:
+  Bar:
+    Type: MainMenu
+    Items:
+      GameMenu:
+        Text: "&Game"
+        Items:
+          NewItem:
+            Text: "&New"
+            Shortcut: F2
+            Click: OnNew
+          PauseItem:
+            Text: "&Pause"
+            Shortcut: F3
+            Click: OnPause
+          Separator1:
+            Type: Separator
+          Level1Item:
+            Text: Start at level &1
+            Click: OnStart
+          Level4Item:
+            Text: Start at level &4
+            Click: OnStart
+          Level7Item:
+            Text: Start at level &7
+            Click: OnStart
+          Level10Item:
+            Text: Start at level 1&0
+            Click: OnStart
+          Separator2:
+            Type: Separator
+          ScoresItem:
+            Text: "&High scores..."
+            Click: OnScores
+          Separator3:
+            Type: Separator
+          ExitItem:
+            Text: E&xit
+            Click: OnExit
+      OptionsMenu:
+        Text: "&Options"
+        Items:
+          EasyItem:
+            Text: "&Easy"
+            Click: OnSkill
+          NormalItem:
+            Text: "&Normal"
+            Click: OnSkill
+          HardItem:
+            Text: "&Hard"
+            Click: OnSkill
+          Separator4:
+            Type: Separator
+          SoundItem:
+            Text: "&Sound"
+            Click: OnSound
+      HelpMenu:
+        Text: "&Help"
+        Items:
+          HelpItem:
+            Text: "&How to play"
+            Shortcut: F1
+            Click: OnHelp
+          Separator5:
+            Type: Separator
+          AboutItem:
+            Text: "&About Turnip Patrol"
+            Click: OnAbout
+  Status:
+    Type: StatusBar
+    Panels:
+      LevelPanel:
+        Width: 88
+      MolePanel:
+        Width: 88
+      LivesPanel:
+        Width: 80
+      BestPanel:
+        Width: 112
+  View:
+    Type: PatrolView
+    Include: PatrolView.h
+    Location: [0, 22]
+    Size: [588, 532]
+    Anchor: [Left, Top, Right, Bottom]

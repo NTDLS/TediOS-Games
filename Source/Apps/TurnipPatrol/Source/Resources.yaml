@@ -1,0 +1,8 @@
+icon: [Icons/TurnipPatrol_16.png, Icons/TurnipPatrol_32.png]
+files:
+  Push: Sounds/Push.wav
+  Trap: Sounds/Trap.wav
+  Turnip: Sounds/Turnip.wav
+  Hurt: Sounds/Hurt.wav
+  Squash: Sounds/Squash.wav
+  Level: Sounds/Level.wav
