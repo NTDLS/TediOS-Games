@@ -40,7 +40,7 @@ Emulators/VirtualBox/*
 /Source/**/Bin/
 *.vduser
 
-/FileSystem/Development/
+/Development/
 
 # Models, not objects of the compiler.
 !/FileSystem/Apps/ModelView/*.obj
