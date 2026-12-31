@@ -1,0 +1,69 @@
+# The games, with modelview. Build.bat makes it. Each is in a directory of its own, for its settings and data.
+name: Games
+version: 1.0
+publisher: NTDLS
+requires: 1.2
+icon: [..\Source\Apps\Solitaire\Source\Icons\Solitaire_16.png, ..\Source\Apps\Solitaire\Source\Icons\Solitaire_32.png]
+
+files:
+  - from: ..\FileSystem\Apps\Blackjack\Blackjack.bxe
+    to: Blackjack
+  - from: ..\FileSystem\Apps\Chess\Chess.bxe
+    to: Chess
+  - from: ..\FileSystem\Apps\Cruel\Cruel.bxe
+    to: Cruel
+  - from: ..\FileSystem\Apps\FreeCell\FreeCell.bxe
+    to: FreeCell
+  - from: ..\FileSystem\Apps\LifeGenesis\LifeGenesis.bxe
+    to: LifeGenesis
+  - from: ..\FileSystem\Apps\Maze\Maze.bxe
+    to: Maze
+  - from: ..\FileSystem\Apps\Minesweeper\Minesweeper.bxe
+    to: Minesweeper
+  # With its models.
+  - from: ..\FileSystem\Apps\ModelView
+    to: ModelView
+  - from: ..\FileSystem\Apps\Racer\Racer.bxe
+    to: Racer
+  - from: ..\FileSystem\Apps\RattlerRace\RattlerRace.bxe
+    to: RattlerRace
+  - from: ..\FileSystem\Apps\Snake\Snake.bxe
+    to: Snake
+  - from: ..\FileSystem\Apps\Solitaire\Solitaire.bxe
+    to: Solitaire
+  - from: ..\FileSystem\Apps\Spider\Spider.bxe
+    to: Spider
+  - from: ..\FileSystem\Apps\TriPeaks\TriPeaks.bxe
+    to: TriPeaks
+  - from: ..\FileSystem\Apps\TurnipPatrol\TurnipPatrol.bxe
+    to: TurnipPatrol
+  - from: ..\FileSystem\Apps\TutsTomb\TutsTomb.bxe
+    to: TutsTomb
+  # In System, so that what is built in TediOS with these libraries runs too.
+  - from: ..\FileSystem\System\Libraries\*.BXL
+    to: \System\Libraries
+  - from: ..\FileSystem\Documentation
+    to: \Documentation
+
+shortcuts:
+  task_menu:
+    - { name: ModelView, application: ModelView\ModelView.bxe, menu: Accessories }
+    - { name: Blackjack, application: Blackjack\Blackjack.bxe, menu: Games }
+    - { name: Chess, application: Chess\Chess.bxe, menu: Games }
+    - { name: Cruel, application: Cruel\Cruel.bxe, menu: Games }
+    - { name: FreeCell, application: FreeCell\FreeCell.bxe, menu: Games }
+    - { name: Life Genesis, application: LifeGenesis\LifeGenesis.bxe, menu: Games }
+    - { name: Maze, application: Maze\Maze.bxe, menu: Games }
+    - { name: Minesweeper, application: Minesweeper\Minesweeper.bxe, menu: Games }
+    - { name: Racer, application: Racer\Racer.bxe, menu: Games }
+    - { name: Rattler Race, application: RattlerRace\RattlerRace.bxe, menu: Games }
+    - { name: Snake, application: Snake\Snake.bxe, menu: Games }
+    - { name: Solitaire, application: Solitaire\Solitaire.bxe, menu: Games }
+    - { name: Spider Solitaire, application: Spider\Spider.bxe, menu: Games }
+    - { name: TriPeaks, application: TriPeaks\TriPeaks.bxe, menu: Games }
+    - { name: Turnip Patrol, application: TurnipPatrol\TurnipPatrol.bxe, menu: Games }
+    - { name: Tut's Tomb, application: TutsTomb\TutsTomb.bxe, menu: Games }
+
+associations:
+  - extensions: [obj]
+    application: ModelView\ModelView.bxe
