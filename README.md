@@ -1,6 +1,8 @@
 # TediOS: Games
 
-Games for TediOS: cards, puzzles and 3D, with the libraries they share. Also `modelview`, and the test applications `cube` and `demo3d`, which are not in the setup.
+Games for [TediOS](https://github.com/NTDLS/TediOS-System),: cards, puzzles and 3D, with the libraries they share.
+
+## Building
 
 This needs the repository `TediOS-System` next to it, or wherever the environment variable `TEDIOS_SYSTEM` says.
 
