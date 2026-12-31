@@ -3,5 +3,5 @@ version:
   name: "Spider"
   publisher: "NetworkDLS"
   description: "DSimple game of spider solitaire."
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/Spider_16.png, Icons/Spider_32.png]

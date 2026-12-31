@@ -3,7 +3,7 @@ version:
   name: "Turnip Patrol"
   publisher: "NetworkDLS"
   description: "Push the hay bales and catch the moles."
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/TurnipPatrol_16.png, Icons/TurnipPatrol_32.png]
 files:
   Push: Sounds/Push.wav

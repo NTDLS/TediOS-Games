@@ -39,7 +39,7 @@ files:
     to: TurnipPatrol
   - from: ..\FileSystem\Apps\TutsTomb\TutsTomb.bxe
     to: TutsTomb
-  # In System, so that what is built in TediOS with these libraries runs too.
+  # In System, so that what is built in TightOS with these libraries runs too.
   - from: ..\FileSystem\System\Libraries\*.BXL
     to: \System\Libraries
   - from: ..\FileSystem\Documentation

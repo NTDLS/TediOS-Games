@@ -3,5 +3,5 @@ version:
   name: "Cube"
   publisher: "NetworkDLS"
   description: "3d engine test."
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/Cube_16.png, Icons/Cube_32.png]

@@ -3,5 +3,5 @@ version:
   name: "Simple game of tri peaks solitaire."
   publisher: "NetworkDLS"
   description: "TriPeaks"
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/TriPeaks_16.png, Icons/TriPeaks_32.png]

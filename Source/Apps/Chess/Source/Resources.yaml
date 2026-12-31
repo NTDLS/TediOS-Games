@@ -3,7 +3,7 @@ version:
   name: "Chess"
   publisher: "NetworkDLS"
   description: "Simple game of chess."
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/Chess_16.png, Icons/Chess_32.png]
 images:
   Pieces: Pictures/Pieces.png

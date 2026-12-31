@@ -1,3 +1,3 @@
-# See Library.txt of System/Source/Common/SDK. These headers and Options are for the compiler in TediOS.
-copy-headers . Development\Includes\TediOS\Game
+# See Library.txt of System/Source/Common/SDK. These headers and Options are for the compiler in TightOS.
+copy-headers . Development\Includes\TightOS\Game
 copy Options Development

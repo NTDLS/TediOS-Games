@@ -3,5 +3,5 @@ version:
   name: "Racer"
   publisher: "NetworkDLS"
   description: "Simple car racer. Good luck!"
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/Racer_16.png, Icons/Racer_32.png]

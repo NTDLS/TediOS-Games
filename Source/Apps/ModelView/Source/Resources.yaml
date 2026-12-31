@@ -2,6 +2,6 @@ version:
   number: 1.0.0
   name: "ModelView"
   publisher: "NetworkDLS"
-  description: "Defacto TediOS 3d model mest viewer."
-  url: "https://github.com/NTDLS/TediOS-Games"
+  description: "Defacto TightOS 3d model mest viewer."
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/ModelView_16.png, Icons/ModelView_32.png]

@@ -3,5 +3,5 @@ version:
   name: "Cruel"
   publisher: "NetworkDLS"
   description: "Simple game of cruel solitaire."
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/Cruel_16.png, Icons/Cruel_32.png]

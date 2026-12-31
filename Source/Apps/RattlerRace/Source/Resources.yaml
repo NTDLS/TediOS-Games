@@ -3,7 +3,7 @@ version:
   name: "RattlerRace"
   publisher: "NetworkDLS"
   description: "Simple game of rattler's race."
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/RattlerRace_16.png, Icons/RattlerRace_32.png]
 files:
   Apple: Sounds/Apple.wav

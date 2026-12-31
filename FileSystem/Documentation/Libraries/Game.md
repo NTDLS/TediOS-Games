@@ -56,7 +56,7 @@ extern "C" int ApplicationMain(void)
 }
 ```
 
-The games display the rest: [the games that come with TediOS](../Guide/Applications.md#games). Each has its rules in a class without any
+The games display the rest: [the games that come with TightOS](../Guide/Applications.md#games). Each has its rules in a class without any
 drawing, which makes them easy to test.
 
 ## GameView
@@ -127,7 +127,7 @@ the includes: it is fast there too. Small functions in a header have `GAME_INLIN
 SSE calculates four values at once. `Source\Apps\Racer\Source\Raster.cpp` demonstrates how to use it:
 
 - Put `#define _MM_MALLOC_H_INCLUDED` before `#include <emmintrin.h>`.
-- Every processor that runs TediOS has SSE2. `float` and `double` use it too, without any setting.
+- Every processor that runs TightOS has SSE2. `float` and `double` use it too, without any setting.
 
 ## SpriteSheet
 

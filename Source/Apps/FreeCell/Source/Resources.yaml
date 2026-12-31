@@ -3,5 +3,5 @@ version:
   name: "FreeCell"
   publisher: "NetworkDLS"
   description: "Simple game of free cell."
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/FreeCell_16.png, Icons/FreeCell_32.png]

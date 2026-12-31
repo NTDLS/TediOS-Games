@@ -3,5 +3,5 @@ version:
   name: "Blackjack"
   publisher: "NetworkDLS"
   description: "Simple game of blackjack."
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/Blackjack_16.png, Icons/Blackjack_32.png]

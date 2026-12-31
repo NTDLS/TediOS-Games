@@ -467,7 +467,7 @@ void RacerView::OnRender(Painter *pPainter)
 	if(!this->bReady)
 	{
 		pPainter->FillRect(0, 0, iWidth, iHeight, RGB(12, 16, 28));
-		this->DrawCentered(pPainter, iHeight / 2 - 40, "TediOS Grand Prix", COLOR_LIGHT, iWidth / 240);
+		this->DrawCentered(pPainter, iHeight / 2 - 40, "TightOS Grand Prix", COLOR_LIGHT, iWidth / 240);
 		this->DrawCentered(pPainter, iHeight / 2 + 30, this->sError ? this->sError : "Building the track...", COLOR_DIM, 1);
 		return;
 	}
@@ -633,7 +633,7 @@ void RacerView::DrawTitle(Painter *pPainter)
 {
 	const int iWidth = this->ViewWidth();
 	const int iScale = GameMath::Max(iWidth / 190, 2);
-	this->DrawCentered(pPainter, this->ViewHeight() / 9, "TediOS", COLOR_GOLD, iScale);
+	this->DrawCentered(pPainter, this->ViewHeight() / 9, "TightOS", COLOR_GOLD, iScale);
 	this->DrawCentered(pPainter, this->ViewHeight() / 9 + Painter::LineHeight(iScale), "Grand Prix", COLOR_LIGHT, iScale);
 
 	char sText[80];

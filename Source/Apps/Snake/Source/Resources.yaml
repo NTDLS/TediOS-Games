@@ -3,7 +3,7 @@ version:
   name: "Snake"
   publisher: "NetworkDLS"
   description: "Simple game of snake. She be slippery!"
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/Snake_16.png, Icons/Snake_32.png]
 files:
   Apple: Sounds/Apple.wav

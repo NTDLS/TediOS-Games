@@ -3,7 +3,7 @@ version:
   name: "Maze"
   publisher: "NetworkDLS"
   description: "Simple maze game. Be amazed!"
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/Maze_16.png, Icons/Maze_32.png]
 images:
   Walls: Pictures/Walls.png

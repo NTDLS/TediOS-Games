@@ -3,5 +3,5 @@ version:
   name: "Demo3D"
   publisher: "NetworkDLS"
   description: "3d engine test."
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/Demo3D_16.png, Icons/Demo3D_32.png]

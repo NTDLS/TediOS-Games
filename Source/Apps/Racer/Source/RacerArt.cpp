@@ -319,7 +319,7 @@ void RacerArt::MakeSigns(void)
 		uint uBack;
 		uint uText;
 	} gSigns[4] = {
-		{ "TediOS", RGB(0, 84, 153), RGB(255, 255, 255) },
+		{ "TightOS", RGB(0, 84, 153), RGB(255, 255, 255) },
 		{ "NTDLS", RGB(196, 30, 36), RGB(255, 240, 210) },
 		{ "SFS DISKS", RGB(24, 26, 30), RGB(90, 220, 130) },
 		{ "640 KB OIL", RGB(236, 190, 40), RGB(30, 30, 34) }

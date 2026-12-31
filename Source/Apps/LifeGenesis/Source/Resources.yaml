@@ -3,5 +3,5 @@ version:
   name: "LifeGenesis"
   publisher: "NetworkDLS"
   description: "Simple game of life genesis."
-  url: "https://github.com/NTDLS/TediOS-Games"
+  url: "https://github.com/NTDLS/TightOS-Games"
 icon: [Icons/LifeGenesis_16.png, Icons/LifeGenesis_32.png]
