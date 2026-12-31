@@ -1,3 +1,9 @@
+version:
+  number: 1.0.0
+  name: "Minesweeper"
+  publisher: "NetworkDLS"
+  description: "Simple game of minesweeper"
+  url: "https://github.com/NTDLS/TediOS-Games"
 icon: [Icons/Minesweeper_16.png, Icons/Minesweeper_32.png]
 files:
   Open: Sounds/Open.wav

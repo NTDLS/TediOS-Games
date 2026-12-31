@@ -1,3 +1,9 @@
+version:
+  number: 1.0.0
+  name: "Turnip Patrol"
+  publisher: "NetworkDLS"
+  description: "Push the hay bales and catch the moles."
+  url: "https://github.com/NTDLS/TediOS-Games"
 icon: [Icons/TurnipPatrol_16.png, Icons/TurnipPatrol_32.png]
 files:
   Push: Sounds/Push.wav

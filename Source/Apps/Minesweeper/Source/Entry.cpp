@@ -14,7 +14,7 @@
 #include "Common/sprintf.H"
 #include "Common/Game/Game.h"
 #include "MinesView.h"
-#include "TOSVersion.H"
+#include "Resources.h"
 #include "MinesFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

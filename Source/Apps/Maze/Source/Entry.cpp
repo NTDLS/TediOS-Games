@@ -15,7 +15,7 @@
 #include "Common/sprintf.H"
 #include "Common/Game/Game.h"
 #include "MazeView.h"
-#include "TOSVersion.H"
+#include "Resources.h"
 #include "MazeFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

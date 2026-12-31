@@ -1,1 +1,7 @@
+version:
+  number: 1.0.0
+  name: "Solitaire"
+  publisher: "NetworkDLS"
+  description: "Simple game of solitaire (I think it's Klondike?)"
+  url: "https://github.com/NTDLS/TediOS-Games"
 icon: [Icons/Solitaire_16.png, Icons/Solitaire_32.png]

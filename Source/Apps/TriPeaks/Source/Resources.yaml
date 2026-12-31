@@ -1,1 +1,7 @@
+version:
+  number: 1.0.0
+  name: "Simple game of tri peaks solitaire."
+  publisher: "NetworkDLS"
+  description: "TriPeaks"
+  url: "https://github.com/NTDLS/TediOS-Games"
 icon: [Icons/TriPeaks_16.png, Icons/TriPeaks_32.png]

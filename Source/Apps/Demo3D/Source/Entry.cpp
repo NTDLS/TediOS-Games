@@ -11,7 +11,7 @@
 #include "Common/STDLib.H"
 #include "Common/sprintf.H"
 #include "Common/Game3D/Game3D.h"
-#include "TOSVersion.H"
+#include "Resources.h"
 #include "MainFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -1,1 +1,7 @@
+version:
+  number: 1.0.0
+  name: "Simple game of TutsTomb solitaire."
+  publisher: "NetworkDLS"
+  description: "TutsTomb"
+  url: "https://github.com/NTDLS/TediOS-Games"
 icon: [Icons/TutsTomb_16.png, Icons/TutsTomb_32.png]

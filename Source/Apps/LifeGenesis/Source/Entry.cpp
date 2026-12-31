@@ -11,7 +11,7 @@
 #include "Common/sprintf.H"
 #include "Common/Game/Game.h"
 #include "LifeView.h"
-#include "TOSVersion.H"
+#include "Resources.h"
 #include "LifeFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

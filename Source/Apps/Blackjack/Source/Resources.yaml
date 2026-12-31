@@ -1,1 +1,7 @@
+version:
+  number: 1.0.0
+  name: "Blackjack"
+  publisher: "NetworkDLS"
+  description: "Simple game of blackjack."
+  url: "https://github.com/NTDLS/TediOS-Games"
 icon: [Icons/Blackjack_16.png, Icons/Blackjack_32.png]

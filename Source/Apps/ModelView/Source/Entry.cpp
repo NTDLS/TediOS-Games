@@ -15,7 +15,7 @@
 #include "Common/sprintf.H"
 #include "Common/Game3D/Game3D.h"
 #include "ModelBox.h"
-#include "TOSVersion.H"
+#include "Resources.h"
 #include "ModelViewFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

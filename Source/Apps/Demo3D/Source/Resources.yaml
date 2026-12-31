@@ -1,1 +1,7 @@
+version:
+  number: 1.0.0
+  name: "Demo3D"
+  publisher: "NetworkDLS"
+  description: "3d engine test."
+  url: "https://github.com/NTDLS/TediOS-Games"
 icon: [Icons/Demo3D_16.png, Icons/Demo3D_32.png]

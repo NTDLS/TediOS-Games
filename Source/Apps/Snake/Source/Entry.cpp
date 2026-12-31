@@ -11,7 +11,7 @@
 #include "Common/sprintf.H"
 #include "Common/Game/Game.h"
 #include "SnakeView.h"
-#include "TOSVersion.H"
+#include "Resources.h"
 #include "SnakeFormDesign.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

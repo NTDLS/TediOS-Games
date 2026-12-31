@@ -1,3 +1,9 @@
+version:
+  number: 1.0.0
+  name: "RattlerRace"
+  publisher: "NetworkDLS"
+  description: "Simple game of rattler's race."
+  url: "https://github.com/NTDLS/TediOS-Games"
 icon: [Icons/RattlerRace_16.png, Icons/RattlerRace_32.png]
 files:
   Apple: Sounds/Apple.wav

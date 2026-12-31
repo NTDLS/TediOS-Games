@@ -1,3 +1,9 @@
+version:
+  number: 1.0.0
+  name: "Chess"
+  publisher: "NetworkDLS"
+  description: "Simple game of chess."
+  url: "https://github.com/NTDLS/TediOS-Games"
 icon: [Icons/Chess_16.png, Icons/Chess_32.png]
 images:
   Pieces: Pictures/Pieces.png
