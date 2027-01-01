@@ -11,30 +11,7 @@
 #include "Common/sprintf.H"
 #include "Common/Game3D/Game3D.h"
 #include "Resources.h"
-#include "CubeFormDesign.h"
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-class CubeForm : public CubeFormDesign {
-public:
-	CubeForm(void)
-	{
-		this->View.Start();
-	}
-
-private:
-	void OnAbout(Component *pSender)
-	{
-		char sVerBlurb[255];
-		char sVerTitle[255];
-
-		snprintf(sVerBlurb, sizeof(sVerBlurb), "%s v%s by %s\n\n%s", TOS_APP_NAME, TOS_APP_VERSION, TOS_APP_COMPANY, TOS_APP_DESCRIPTION);
-		snprintf(sVerTitle, sizeof(sVerTitle), "About %s", TOS_APP_NAME);
-
-		MessageBox::Show(this, sVerBlurb, sVerTitle, MB_OK, ICON_INFORMATION);
-	}
-
-};
+#include "CubeForm.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
