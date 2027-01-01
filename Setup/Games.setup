@@ -42,6 +42,7 @@ files:
   # In System, so that what is built in TightOS with these libraries runs too.
   - from: ..\FileSystem\System\Libraries\*.BXL
     to: \System\Libraries
+    replace: newer
   - from: ..\FileSystem\Documentation
     to: \Documentation
 
